@@ -1657,6 +1657,49 @@
         display: none;
       }
     }
+    .focus-exam-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.05rem 1.25rem;
+      margin-bottom: 1.2rem;
+      background-color: var(--amber-soft);
+      border: 1.5px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+    }
+
+    .focus-exam-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      min-width: 240px;
+      flex: 1;
+    }
+
+    .focus-exam-title {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      flex-wrap: wrap;
+    }
+
+    .focus-exam-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .focus-exam-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
   </style>
 </head>
 <body>
@@ -1672,6 +1715,10 @@
       </div>
 
       <div class="header-actions">
+        <button type="button" class="btn btn-amber-soft btn-sm" id="btn-header-focus" title="Thi riêng bộ 67 câu Trọng tâm">
+          <span>★ Trọng tâm</span>
+          <span class="pill-count" id="badge-focus-count">67</span>
+        </button>
         <button type="button" class="btn btn-danger-soft btn-sm" id="btn-header-wrong" title="Làm lại các câu từng trả lời sai">
           <span>↺ Câu sai</span>
           <span class="pill-count" id="badge-wrong-count">0</span>
@@ -1701,12 +1748,12 @@
       <div class="stats-strip">
         <div class="card stat-box">
           <span class="stat-label">Tổng ngân hàng câu hỏi</span>
-          <span class="stat-value" id="stat-total-bank">150</span>
-          <span class="stat-sub" id="stat-bank-breakdown">150 câu gốc • 10 chương</span>
+          <span class="stat-value" id="stat-total-bank">217</span>
+          <span class="stat-sub" id="stat-bank-breakdown">150 nền tảng + 67 trọng tâm</span>
         </div>
         <div class="card stat-box">
           <span class="stat-label">Phạm vi đang chọn</span>
-          <span class="stat-value" id="stat-selected-pool">150 câu</span>
+          <span class="stat-value" id="stat-selected-pool">217 câu</span>
           <span class="stat-sub" id="stat-selected-chapters">10 / 10 chương được chọn</span>
         </div>
         <div class="card stat-box">
@@ -1718,6 +1765,24 @@
           <span class="stat-label">Câu làm sai cần ôn lại</span>
           <span class="stat-value" id="stat-wrong-total">0</span>
           <span class="stat-sub">Tự động bỏ khỏi kho khi làm đúng</span>
+        </div>
+      </div>
+
+      <!-- Dedicated Focus Exam Banner ("Trọng tâm") -->
+      <div class="focus-exam-banner" id="focus-exam-banner">
+        <div class="focus-exam-info">
+          <div class="focus-exam-title">
+            <span>★ Tùy chọn thi riêng: Trọng tâm</span>
+            <span class="tag tag-case" id="focus-total-pill">67 câu</span>
+          </div>
+          <span class="focus-exam-desc">
+            Bộ câu hỏi trích từ tài liệu <strong>Trọng tâm lớp MarDL</strong> (Nhóm 1: Hành vi mua • Nhóm 2: Giá &amp; Định giá • Nhóm 3: Chiết khấu, bớt giá &amp; khuyến mại).
+          </span>
+        </div>
+        <div class="focus-exam-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-focus-exam">⏱ Thi thử Trọng tâm (67 câu)</button>
+          <button type="button" class="btn btn-amber-soft btn-sm" id="btn-focus-practice">📖 Luyện tập Trọng tâm</button>
+          <button type="button" class="btn btn-sm" id="btn-focus-filter-only" title="Lọc cấu hình bên dưới chỉ còn bộ câu hỏi Trọng tâm">⚙ Tùy chỉnh đề Trọng tâm</button>
         </div>
       </div>
 
@@ -1790,6 +1855,13 @@
             </div>
 
             <div class="field-group" style="margin-top: 0.35rem;">
+              <label class="field-label" for="select-q-scope">Nguồn câu hỏi</label>
+              <select id="select-q-scope" class="select-control" style="margin-bottom: 0.65rem;" aria-label="Nguồn câu hỏi">
+                <option value="all">Tất cả ngân hàng (Nền tảng + Trọng tâm)</option>
+                <option value="focus">★ Chỉ câu Trọng tâm (67 câu tài liệu mới)</option>
+                <option value="base">Chỉ câu nền tảng 10 chương (150 câu)</option>
+              </select>
+
               <label class="field-label" for="input-q-count">Số lượng câu hỏi muốn làm</label>
               <div class="preset-pills" id="count-presets">
                 <button type="button" class="preset-pill" data-count="10">10 câu</button>
@@ -1800,7 +1872,7 @@
                 <button type="button" class="preset-pill" data-count="all" id="pill-count-all">Tất cả</button>
               </div>
               <div class="inline-input-row">
-                <input type="number" id="input-q-count" class="input-control" min="1" max="150" value="15" />
+                <input type="number" id="input-q-count" class="input-control" min="1" max="217" value="15" />
                 <select id="select-q-type" class="select-control" aria-label="Loại câu hỏi">
                   <option value="all">Cả Lý thuyết &amp; Tình huống</option>
                   <option value="Lý thuyết">Chỉ câu Lý thuyết</option>
@@ -1901,6 +1973,7 @@
               <span class="q-index-badge" id="q-current-number">Câu 1 / 15</span>
               <span class="tag tag-chapter" id="q-chapter-tag">Chương 1: Tổng quan về marketing du lịch</span>
               <span class="tag tag-theory" id="q-type-tag">Lý thuyết</span>
+              <span class="tag tag-case hidden" id="q-focus-tag">★ Trọng tâm</span>
             </div>
 
             <button type="button" class="star-btn" id="btn-star-question" title="Đánh dấu câu hỏi quan trọng cần xem lại (Phím S)">
@@ -5206,6 +5279,1547 @@
         "1": "Sai vì các đơn vị đang liên kết quảng bá chung và bán chéo qua nhau chứ không khép kín kênh 0 cấp độc lập.",
         "2": "Sai vì đây là ngân sách đóng góp liên kết đối tác quảng bá điểm đến vùng, không phải lập ngân sách nội bộ đơn lẻ."
       }
+    },
+    {
+      "id": "TT_N1_01",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ1–22",
+      "topic": "Yếu tố cá nhân ảnh hưởng hành vi mua",
+      "type": "Lý thuyết",
+      "question": "Các yếu tố cá nhân ảnh hưởng đến hành vi mua của khách du lịch là:",
+      "options": [
+        "tuổi tác, nghề nghiệp, hoàn cảnh kinh tế.",
+        "tuổi tác, nghề nghiệp và nền văn hóa.",
+        "hoàn cảnh kinh tế, lối sống, động cơ.",
+        "lối sống, động cơ, nhận thức."
+      ],
+      "correct": 0,
+      "explanation": "Theo Chương 3 (Slide 24), nhóm yếu tố cá nhân ảnh hưởng đến hành vi mua gồm: tuổi tác và chu kỳ sống, nghề nghiệp, hoàn cảnh kinh tế, lối sống, nhân cách và ý niệm bản thân.",
+      "distractors": {
+        "1": "Sai vì 'nền văn hóa' thuộc nhóm yếu tố văn hóa, không phải yếu tố cá nhân.",
+        "2": "Sai vì 'động cơ' thuộc nhóm yếu tố tâm lý.",
+        "3": "Sai vì 'động cơ' và 'nhận thức' thuộc nhóm yếu tố tâm lý."
+      }
+    },
+    {
+      "id": "TT_N1_02",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ1–23",
+      "topic": "Yếu tố tâm lý ảnh hưởng hành vi mua",
+      "type": "Lý thuyết",
+      "question": "Các yếu tố tâm lý ảnh hưởng đến hành vi mua của khách du lịch là:",
+      "options": [
+        "động cơ, nhận thức, niềm tin và thái độ.",
+        "lối sống, nhận thức, niềm tin và thái độ.",
+        "lối sống, nhận thức, tri thức và học hỏi.",
+        "động cơ, lối sống, tri thức và học hỏi."
+      ],
+      "correct": 0,
+      "explanation": "Theo Chương 3 (Slide 32), nhóm yếu tố tâm lý gồm: động cơ (nhu cầu), nhận thức, tri thức (học hỏi), niềm tin và thái độ, tự nhận thức.",
+      "distractors": {
+        "1": "Sai vì 'lối sống' thuộc nhóm yếu tố cá nhân.",
+        "2": "Sai vì 'lối sống' thuộc nhóm yếu tố cá nhân.",
+        "3": "Sai vì 'lối sống' thuộc nhóm yếu tố cá nhân."
+      }
+    },
+    {
+      "id": "TT_N1_03",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ1–24",
+      "topic": "Yếu tố văn hóa ảnh hưởng hành vi mua",
+      "type": "Lý thuyết",
+      "question": "Các yếu tố văn hóa ảnh hưởng đến hành vi mua của khách du lịch là:",
+      "options": [
+        "nền văn hóa, nhánh văn hóa, gia đình.",
+        "nền văn hóa, nhóm tham khảo, gia đình.",
+        "nền văn hóa, nhánh văn hóa, tầng lớp xã hội.",
+        "gia đình, bạn bè, đồng nghiệp."
+      ],
+      "correct": 2,
+      "explanation": "Theo Chương 3 (Slide 13), nhóm yếu tố văn hóa bao gồm đúng 3 thành phần: nền văn hóa, nhánh văn hóa và tầng lớp xã hội.",
+      "distractors": {
+        "0": "Sai vì 'gia đình' thuộc nhóm yếu tố xã hội.",
+        "1": "Sai vì 'nhóm tham khảo' và 'gia đình' thuộc nhóm yếu tố xã hội.",
+        "3": "Sai vì gia đình, bạn bè, đồng nghiệp thuộc nhóm yếu tố xã hội."
+      }
+    },
+    {
+      "id": "TT_N1_04",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ1–25",
+      "topic": "Khái niệm Nền văn hóa",
+      "type": "Lý thuyết",
+      "question": "“Sự pha trộn của niềm tin, giá trị, thái độ, thói quen, tập quán, truyền thống và hình thức cư xử của một nhóm người” là phát biểu về:",
+      "options": [
+        "nền văn hóa.",
+        "nhánh văn hóa.",
+        "tầng lớp xã hội.",
+        "niềm tin và thái độ."
+      ],
+      "correct": 0,
+      "explanation": "Theo Slide 14 (Chương 3), định nghĩa nguyên văn của 'Nền văn hóa' là sự pha trộn của niềm tin, giá trị, thái độ, thói quen, tập quán, truyền thống và hình thức cư xử của một số người.",
+      "distractors": {
+        "1": "Sai vì nhánh văn hóa là các nhóm nhỏ hơn trong nền văn hóa (dân tộc, tôn giáo, chủng tộc, vùng địa lý).",
+        "2": "Sai vì tầng lớp xã hội là sự phân tầng dựa trên nghề nghiệp, thu nhập, học vấn, nơi ở...",
+        "3": "Sai vì niềm tin và thái độ chỉ là thành phần thuộc yếu tố tâm lý cá nhân."
+      }
+    },
+    {
+      "id": "TT_N1_05",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ1–26",
+      "topic": "Yếu tố xã hội ảnh hưởng hành vi mua",
+      "type": "Lý thuyết",
+      "question": "Những yếu tố xã hội ảnh hưởng đến hành vi mua của khách du lịch là:",
+      "options": [
+        "nhóm tham khảo và tầng lớp xã hội.",
+        "nhóm tham khảo và gia đình.",
+        "nền văn hóa và gia đình.",
+        "gia đình và văn hóa địa phương."
+      ],
+      "correct": 1,
+      "explanation": "Theo Slide 18 (Chương 3), nhóm yếu tố xã hội gồm: nhóm tham khảo, gia đình, người định hướng dư luận, vai trò và địa vị cá nhân trong xã hội.",
+      "distractors": {
+        "0": "Sai vì 'tầng lớp xã hội' được xếp vào nhóm yếu tố văn hóa (Slide 13).",
+        "2": "Sai vì 'nền văn hóa' thuộc nhóm yếu tố văn hóa.",
+        "3": "Sai vì văn hóa địa phương thuộc nhóm yếu tố văn hóa (nhánh văn hóa)."
+      }
+    },
+    {
+      "id": "TT_N1_06",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ1–27",
+      "topic": "Các vai trò trong quyết định mua",
+      "type": "Lý thuyết",
+      "question": "Các vai trò trong mua sắm sản phẩm du lịch bao gồm:",
+      "options": [
+        "người khởi xướng, người ảnh hưởng, người quyết định, người mua, người sử dụng.",
+        "người khởi xướng, người ảnh hưởng, người quyết định, người mua.",
+        "người khởi xướng, người phản đối, người quyết định, người mua, người sử dụng.",
+        "người khởi xướng, người ủng hộ, người quyết định, người mua, người sử dụng."
+      ],
+      "correct": 0,
+      "explanation": "Theo Slide 39 (Chương 3), có đủ 5 vai trò trong quyết định mua: người khởi xướng, người ảnh hưởng, người quyết định, người mua và người sử dụng.",
+      "distractors": {
+        "1": "Sai vì thiếu mất vai trò thứ 5 là 'người sử dụng'.",
+        "2": "Sai vì không có vai trò 'người phản đối' trong mô hình 5 vai trò chuẩn.",
+        "3": "Sai vì không có vai trò 'người ủng hộ' mà là 'người ảnh hưởng'."
+      }
+    },
+    {
+      "id": "TT_N1_07",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ1–28",
+      "topic": "Phân loại quá trình ra quyết định mua",
+      "type": "Lý thuyết",
+      "question": "Phân loại quá trình ra quyết định mua bao gồm:",
+      "options": [
+        "quyết định mua thông thường, quyết định mua quan trọng, quyết định mua hữu hạn.",
+        "quyết định mua thông thường, quyết định mua hạn chế, quyết định mua quan trọng.",
+        "quyết định mua quan trọng, quyết định mua không quan trọng.",
+        "quyết định mua thường xuyên, quyết định mua quan trọng, quyết định mua hữu hạn."
+      ],
+      "correct": 1,
+      "explanation": "Theo Slide 40–42 (Chương 3), 3 loại quyết định mua của khách hàng gồm: quyết định mua sắm thông thường, quyết định (mua) hạn chế và quyết định quan trọng.",
+      "distractors": {
+        "0": "Sai vì thuật ngữ đúng là 'quyết định mua hạn chế' chứ không phải 'hữu hạn'.",
+        "2": "Sai vì thiếu loại quyết định mua thông thường và hạn chế.",
+        "3": "Sai vì không dùng thuật ngữ 'thường xuyên' và 'hữu hạn'."
+      }
+    },
+    {
+      "id": "TT_N1_08",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ1–29",
+      "topic": "Đặc điểm quyết định mua thông thường",
+      "type": "Lý thuyết",
+      "question": "Quyết định mua thông thường có đặc điểm:",
+      "options": [
+        "ít phải cân nhắc khi mua, thường không đắt, bỏ qua một số bước của quá trình mua, không hiểu rõ về sản phẩm thay thế.",
+        "thường xuyên, cần phải cân nhắc kỹ khi mua, không đắt, bỏ qua 1 số bước của quá trình mua.",
+        "thường xuyên, thường không đắt, bỏ qua một số bước của quá trình mua, hiểu rõ về sản phẩm thay thế.",
+        "thường xuyên, cần phải cân nhắc kỹ khi mua, thường đắt, bỏ qua một số bước của quá trình mua."
+      ],
+      "correct": 2,
+      "explanation": "Theo Slide 40 (Chương 3), quyết định mua sắm thông thường diễn ra thường xuyên, dịch vụ thường không đắt, khách mua theo thói quen, bỏ qua một số bước và đã hiểu rõ về các sản phẩm thay thế.",
+      "distractors": {
+        "0": "Sai vì khách hàng đã quen thuộc nên hiểu rõ về sản phẩm thay thế chứ không phải 'không hiểu rõ'.",
+        "1": "Sai vì mua sắm thông thường 'ít phải cân nhắc' chứ không cần 'cân nhắc kỹ'.",
+        "3": "Sai vì mua sắm thông thường áp dụng cho dịch vụ không đắt và ít cân nhắc."
+      }
+    },
+    {
+      "id": "TT_N1_09",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ1–30",
+      "topic": "Đặc điểm quyết định mua hạn chế",
+      "type": "Lý thuyết",
+      "question": "Quyết định mua hạn chế có đặc điểm:",
+      "options": [
+        "thường xuyên.",
+        "không cần trải qua cả 5 bước của quá trình mua.",
+        "có thông tin về sản phẩm và không cần thêm.",
+        "có thông tin về sản phẩm nhưng vẫn cần thêm thông tin từ người khác."
+      ],
+      "correct": 3,
+      "explanation": "Theo Slide 41 (Chương 3), với quyết định mua hạn chế, khách hàng đã có một phần thông tin nhưng cần đắn đo, mất thời gian tìm thêm thông tin từ người khác và trải qua cả 5 giai đoạn của quá trình mua.",
+      "distractors": {
+        "0": "Sai vì mua thường xuyên là đặc điểm của quyết định mua thông thường.",
+        "1": "Sai vì quyết định hạn chế phải trải qua cả 5 giai đoạn của quá trình quyết định mua.",
+        "2": "Sai vì khách vẫn phải tìm kiếm thêm thông tin để đánh giá phương án."
+      }
+    },
+    {
+      "id": "TT_N1_10",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ2–23",
+      "topic": "Tháp nhu cầu Maslow",
+      "type": "Lý thuyết",
+      "question": "Tháp nhu cầu của Maslow đề cập đến các bậc thang nhu cầu bao gồm những nhu cầu nào?",
+      "options": [
+        "Sinh lý, an toàn, xã hội, được tôn trọng, tự thể hiện.",
+        "Sinh lý, giao tiếp, xã hội, được tôn trọng, tự thể hiện.",
+        "Ăn mặc, an toàn, xã hội, được tôn trọng, tự thể hiện.",
+        "Sinh lý, an toàn, xã hội, tự thể hiện."
+      ],
+      "correct": 0,
+      "explanation": "Tháp nhu cầu của Abraham Maslow gồm đúng 5 bậc từ thấp đến cao: (1) Sinh lý, (2) An toàn, (3) Xã hội (thuộc về & yêu thương), (4) Được tôn trọng, (5) Tự thể hiện bản thân.",
+      "distractors": {
+        "1": "Sai vì bậc thứ 2 là nhu cầu 'an toàn', không phải 'giao tiếp'.",
+        "2": "Sai vì bậc thứ 1 là 'sinh lý' (rộng hơn chỉ ăn mặc).",
+        "3": "Sai vì thiếu bậc thứ 4 là nhu cầu 'được tôn trọng'."
+      }
+    },
+    {
+      "id": "TT_N1_11",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ2–24",
+      "topic": "Người định hướng dư luận trong du lịch",
+      "type": "Lý thuyết",
+      "question": "Trong lĩnh vực du lịch, người định hướng dư luận là người như thế nào?",
+      "options": [
+        "Có kiến thức và thông tin về các sản phẩm dịch vụ du lịch.",
+        "Thích đi du lịch.",
+        "Giàu có.",
+        "Có địa vị xã hội cao."
+      ],
+      "correct": 0,
+      "explanation": "Theo Slide 21 (Chương 3), người định hướng dư luận là người có quan điểm, ý kiến, kiến thức và thông tin về sản phẩm dịch vụ du lịch, có khả năng ảnh hưởng đến quyết định tiêu dùng của người khác.",
+      "distractors": {
+        "1": "Sai vì chỉ thích đi du lịch nhưng thiếu kiến thức chia sẻ thì chưa chắc ảnh hưởng được tới người khác.",
+        "2": "Sai vì giàu có không đồng nghĩa với việc có uy tín chuyên môn dẫn dắt dư luận du lịch.",
+        "3": "Sai vì người định hướng dư luận (như travel blogger, hướng dẫn viên kỳ cựu) có sức ảnh hưởng nhờ sự am hiểu sản phẩm."
+      }
+    },
+    {
+      "id": "TT_N1_12",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ2–25",
+      "topic": "3 quá trình nhận thức - Nhận thức thiên vị",
+      "type": "Lý thuyết",
+      "question": "Khi tiếp cận một quảng cáo thương mại, khách hàng có xu hướng bóp méo thông tin để phù hợp với bức tranh thế giới của họ. Đó là:",
+      "options": [
+        "nhận thức thiên vị.",
+        "ghi nhớ chọn lọc.",
+        "sự quan tâm có chọn lọc.",
+        "nhận thức."
+      ],
+      "correct": 0,
+      "explanation": "Theo Slide 34 & Slide 59 (Chương 3), 'Nhận thức thiên vị' (bóp méo có chọn lọc) là xu hướng diễn giải, bóp méo thông tin tiếp nhận sao cho phù hợp với định kiến và bức tranh thế giới sẵn có của khách hàng.",
+      "distractors": {
+        "1": "Sai vì ghi nhớ chọn lọc là chỉ lưu giữ những thông tin ủng hộ thái độ và niềm tin của mình.",
+        "2": "Sai vì sự quan tâm có chọn lọc là việc sàng lọc để chú ý tới kích thích liên quan nhu cầu hiện tại.",
+        "3": "Sai vì 'nhận thức' là khái niệm tổng quát bao gồm cả 3 quá trình trên."
+      }
+    },
+    {
+      "id": "TT_N1_13",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ2–26",
+      "topic": "Vai trò Người khởi xướng",
+      "type": "Lý thuyết",
+      "question": "Người đầu tiên nêu ra ý tưởng mua sản phẩm du lịch, được gọi là:",
+      "options": [
+        "người khởi xướng.",
+        "người mua.",
+        "người sử dụng.",
+        "người ảnh hưởng."
+      ],
+      "correct": 0,
+      "explanation": "Theo Slide 39 & Slide 57 (Chương 3), 'Người khởi xướng' là người đầu tiên đề xuất hoặc nêu ra ý tưởng mua một sản phẩm, dịch vụ du lịch.",
+      "distractors": {
+        "1": "Sai vì người mua là người trực tiếp thực hiện giao dịch thanh toán.",
+        "2": "Sai vì người sử dụng là người trực tiếp tiêu dùng dịch vụ chuyến đi.",
+        "3": "Sai vì người ảnh hưởng là người có quan điểm hoặc lời khuyên tác động đến quyết định mua."
+      }
+    },
+    {
+      "id": "TT_N1_14",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ2–27",
+      "topic": "Nguồn thông tin thương mại",
+      "type": "Lý thuyết",
+      "question": "Thông tin từ quảng cáo, nhân viên bán hàng, đại lý, hội chợ, triển lãm là:",
+      "options": [
+        "thông tin phi thương mại.",
+        "thông tin xã hội.",
+        "thông tin nội bộ.",
+        "thông tin thương mại."
+      ],
+      "correct": 3,
+      "explanation": "Theo Slide 45 & Slide 58 (Chương 3), thông tin từ quảng cáo, nhân viên bán hàng, đại lý, hội chợ, triển lãm do người bán cung cấp thuộc nhóm 'Thông tin thương mại'.",
+      "distractors": {
+        "0": "Sai vì thông tin phi thương mại đến từ báo chí độc lập, tổ chức đánh giá không gắn lợi ích bán hàng.",
+        "1": "Sai vì thông tin xã hội đến từ gia đình, bạn bè, người quen.",
+        "2": "Sai vì thông tin nội bộ là kinh nghiệm, trí nhớ cá nhân của khách hàng."
+      }
+    },
+    {
+      "id": "TT_N1_15",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ2–28",
+      "topic": "Nguồn thông tin xã hội",
+      "type": "Lý thuyết",
+      "question": "Thông tin từ gia đình, bạn bè, người quen là nhóm thông tin gì?",
+      "options": [
+        "Thông tin phi thương mại.",
+        "Thông tin xã hội.",
+        "Thông tin nội bộ.",
+        "Thông tin thương mại."
+      ],
+      "correct": 1,
+      "explanation": "Theo Slide 45 (Chương 3), nguồn thông tin từ gia đình, bạn bè, người quen (truyền miệng cá nhân) được phân loại là 'Thông tin xã hội'.",
+      "distractors": {
+        "0": "Sai vì thông tin phi thương mại đến từ truyền thông đại chúng độc lập hoặc cơ quan quản lý.",
+        "2": "Sai vì thông tin nội bộ xuất phát từ ký ức trải nghiệm của chính bản thân khách.",
+        "3": "Sai vì thông tin thương mại do doanh nghiệp và đại lý bán hàng chủ động phát ra."
+      }
+    },
+    {
+      "id": "TT_N1_16",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ2–29",
+      "topic": "Yếu tố làm thay đổi ý định mua",
+      "type": "Lý thuyết",
+      "question": "Ý định mua sản phẩm của khách du lịch có thể bị thay đổi bởi:",
+      "options": [
+        "những yếu tố bất ngờ.",
+        "sở thích.",
+        "các tiêu chuẩn mà họ đề ra.",
+        "quyết định mua."
+      ],
+      "correct": 0,
+      "explanation": "Theo quá trình ra quyết định mua (Slide 47 & Slide 61, Chương 3), giữa ý định mua và quyết định mua thực tế có thể bị gián đoạn hoặc thay đổi bởi thái độ của người khác và 'những yếu tố/tình huống bất ngờ'.",
+      "distractors": {
+        "1": "Sai vì sở thích đã tham gia định hình từ giai đoạn nhận thức nhu cầu và đánh giá phương án.",
+        "2": "Sai vì các tiêu chuẩn đánh giá đã được dùng ở bước 3 trước khi hình thành ý định mua.",
+        "3": "Sai vì quyết định mua là kết quả cuối cùng chứ không phải nhân tố ngoại lai làm đổi ý định."
+      }
+    },
+    {
+      "id": "TT_N1_17",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ2–30",
+      "topic": "So sánh hành vi mua tổ chức và cá nhân",
+      "type": "Lý thuyết",
+      "question": "Quyết định mua sắm nhân danh tổ chức so với quyết định mua sắm cá nhân thường:",
+      "options": [
+        "dễ dàng hơn.",
+        "ít tốn kém chi phí và mất nhiều thời gian hơn.",
+        "có quy trình phức tạp và có số người tham gia đông hơn.",
+        "không cần lưu ý đến những chính sách mua hàng chính thức và các yêu cầu khác nhau."
+      ],
+      "correct": 2,
+      "explanation": "Theo Slide 54 & Slide 60 (Chương 3), mua sắm của khách hàng tổ chức có quy trình phức tạp hơn (8 bước) và số lượng người tham gia vào quá trình ra quyết định đông hơn so với cá nhân.",
+      "distractors": {
+        "0": "Sai vì mua sắm tổ chức chặt chẽ, nhiều thủ tục xét duyệt nên khó khăn và phức tạp hơn.",
+        "1": "Sai vì giá trị hợp đồng của tổ chức thường lớn và tốn nhiều chi phí giao dịch hơn.",
+        "3": "Sai vì người mua tổ chức bắt buộc phải tuân thủ chính sách mua hàng chính thức và các quy cách kỹ thuật."
+      }
+    },
+    {
+      "id": "TT_N1_18",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ3–9",
+      "topic": "Vận dụng Tháp nhu cầu Maslow",
+      "type": "Tình huống",
+      "question": "Anh Andy, khách du lịch Mỹ quyết định mua một tour du lịch mạo hiểm, điều này thể hiện nhu cầu:",
+      "options": [
+        "tự thể hiện bản thân.",
+        "nhu cầu an toàn.",
+        "nhu cầu sinh lý.",
+        "nhu cầu an toàn và sinh lý."
+      ],
+      "correct": 0,
+      "explanation": "Theo tháp nhu cầu Maslow, du lịch mạo hiểm (chinh phục giới hạn bản thân, thử thách mới) thể hiện bậc nhu cầu cao nhất là 'tự thể hiện bản thân'.",
+      "distractors": {
+        "1": "Sai vì tour mạo hiểm mang tính thách thức rủi ro chứ không hướng tới sự an toàn thụ động.",
+        "2": "Sai vì nhu cầu sinh lý là ăn uống, ngủ nghỉ cơ bản.",
+        "3": "Sai vì cả hai nhu cầu bậc thấp này không phải động cơ chính của du lịch mạo hiểm."
+      }
+    },
+    {
+      "id": "TT_N1_19",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ3–10",
+      "topic": "Vận dụng phân loại quyết định mua",
+      "type": "Tình huống",
+      "question": "Bạn Hoa, sinh viên đại học Thương mại, quyết định mua tour du lịch Sapa vào kỳ nghỉ hè sắp tới cùng bạn bè. Đây là:",
+      "options": [
+        "quyết định mua thông thường.",
+        "quyết định mua hạn chế.",
+        "quyết định mua quan trọng.",
+        "quyết định mua thường xuyên."
+      ],
+      "correct": 1,
+      "explanation": "Theo Slide 41 (Chương 3), chuyến du lịch Sapa có mức chi phí vừa phải nhưng đối với sinh viên vẫn cần đắn đo, tìm hiểu thông tin và trải qua 5 bước nên thuộc 'quyết định mua hạn chế'.",
+      "distractors": {
+        "0": "Sai vì tour du lịch không phải mặt hàng giá rất rẻ mua lặp lại hàng ngày.",
+        "2": "Sai vì tour Sapa ngắn ngày chi phí vừa tầm sinh viên, không đắt đỏ quy mô lớn như tour dài ngày xuyên lục địa.",
+        "3": "Sai vì không có loại 'quyết định mua thường xuyên' trong phân loại 3 mức độ."
+      }
+    },
+    {
+      "id": "TT_N1_20",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ3–11",
+      "topic": "Quá trình quyết định mua - Tìm kiếm thông tin",
+      "type": "Tình huống",
+      "question": "Anh An có nhu cầu đưa gia đình đi du lịch vào dịp nghỉ lễ 2/9. Anh tìm kiếm thông tin về các tour du lịch qua bạn bè, người thân và trên mạng Internet. Anh An đang thực hiện bước nào trong quá trình mua?",
+      "options": [
+        "Xác định nhu cầu.",
+        "Tìm kiếm thông tin.",
+        "Đánh giá phương án.",
+        "Quyết định mua."
+      ],
+      "correct": 1,
+      "explanation": "Theo Slide 43 & 45 (Chương 3), việc hỏi bạn bè, người thân (nguồn xã hội) và tra cứu Internet là hoạt động thuộc Bước 2: 'Tìm kiếm thông tin'.",
+      "distractors": {
+        "0": "Sai vì xác định/nhận thức nhu cầu là bước đầu tiên khi anh An nảy sinh mong muốn đi du lịch 2/9.",
+        "2": "Sai vì anh An mới đang thu thập thông tin chứ chưa tiến hành so sánh các tour cụ thể.",
+        "3": "Sai vì anh An chưa chốt mua tour nào."
+      }
+    },
+    {
+      "id": "TT_N1_21",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ3–12",
+      "topic": "Tình huống bất ngờ trước quyết định mua",
+      "type": "Tình huống",
+      "question": "Sau khi nghiên cứu thông tin, chị Bình quyết định mua tour du lịch Hàn Quốc vào hè năm 2019. Tuy nhiên, đến trước thời điểm ký hợp đồng mua tour, chị bị mất việc nên quyết định không đi du lịch Hàn Quốc nữa. Quyết định mua của chị Bình bị thay đổi là do:",
+      "options": [
+        "những tình huống bất ngờ xảy ra trước quyết định mua.",
+        "ảnh hưởng của gia đình.",
+        "ảnh hưởng của môi trường.",
+        "ảnh hưởng bạn bè."
+      ],
+      "correct": 0,
+      "explanation": "Theo Slide 47 & Slide 61 (Chương 3), việc đột ngột mất việc làm trước thời điểm ký hợp đồng là 'những tình huống bất ngờ xảy ra trước quyết định mua' làm thay đổi hoàn toàn ý định mua ban đầu.",
+      "distractors": {
+        "1": "Sai vì tình huống không đề cập đến sự can thiệp hay phản đối của gia đình.",
+        "2": "Sai vì mất việc là biến cố cá nhân bất ngờ trước lúc ký hợp đồng, không phải yếu tố môi trường vĩ mô chung.",
+        "3": "Sai vì tình huống không nhắc đến ý kiến của bạn bè."
+      }
+    },
+    {
+      "id": "TT_N1_22",
+      "chapter": 3,
+      "isFocus": true,
+      "focusGroup": "Nhóm 1: Hành vi mua của khách du lịch",
+      "sourceRef": "CĐ3–13",
+      "topic": "Quá trình quyết định mua - Đánh giá phương án",
+      "type": "Tình huống",
+      "question": "Chị Mỹ sử dụng các tiêu chí về điểm đến, cơ sở lưu trú, giá, phương tiện vận chuyển... để so sánh tour du lịch châu Âu của hai công ty lữ hành khác nhau. Chị Mỹ đang thực hiện bước nào trong quá trình mua?",
+      "options": [
+        "Xác định nhu cầu.",
+        "Tìm kiếm thông tin.",
+        "Đánh giá phương án.",
+        "Quyết định mua."
+      ],
+      "correct": 2,
+      "explanation": "Theo Slide 46 (Chương 3), việc dùng các tiêu chuẩn khách quan (giá, điểm đến, cơ sở lưu trú, vận chuyển...) để so sánh các tour đối thủ chính là Bước 3: 'Đánh giá phương án'.",
+      "distractors": {
+        "0": "Sai vì chị Mỹ đã qua bước nhận thức nhu cầu từ trước.",
+        "1": "Sai vì chị đã có đủ thông tin 2 tour để đưa lên bàn cân so sánh.",
+        "3": "Sai vì chị đang so sánh 2 công ty chứ chưa chốt chọn ký hợp đồng."
+      }
+    },
+    {
+      "id": "TT_N2_01",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ1–71",
+      "topic": "Căn cứ lựa chọn phương pháp định giá (Mô hình 3C)",
+      "type": "Lý thuyết",
+      "question": "Khi lựa chọn phương pháp định giá, doanh nghiệp cần căn cứ vào:",
+      "options": [
+        "chi phí nhân sự.",
+        "giá của các đối thủ cạnh tranh và các sản phẩm thay thế.",
+        "tính độc đáo của điểm đến du lịch.",
+        "năng lực của doanh nghiệp."
+      ],
+      "correct": 1,
+      "explanation": "Theo mô hình 3C trong định giá (Slide 10, Chương 7), giá của các đối thủ cạnh tranh và các sản phẩm thay thế là căn cứ tham chiếu trực tiếp để doanh nghiệp lựa chọn phương pháp và mức giá phù hợp.",
+      "distractors": {
+        "0": "Sai vì chi phí nhân sự chỉ là một phần nhỏ trong tổng chi phí sản xuất kinh doanh.",
+        "2": "Sai vì mô hình 3C xét đánh giá của khách hàng về tính độc đáo của sản phẩm doanh nghiệp, không phải điểm đến chung.",
+        "3": "Sai vì năng lực doanh nghiệp không phải một trong ba trụ cột của mô hình 3C định giá."
+      }
+    },
+    {
+      "id": "TT_N2_02",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ1–72",
+      "topic": "Mục tiêu định giá",
+      "type": "Lý thuyết",
+      "question": "Mục tiêu định giá của doanh nghiệp du lịch có thể là:",
+      "options": [
+        "tối đa hoá lợi nhuận trong ngắn hạn.",
+        "tối đa hóa lợi nhuận và chiếm lĩnh thị phần.",
+        "dẫn đầu về chất lượng, thay đổi chu kỳ sống của sản phẩm.",
+        "tăng khả năng ảnh hưởng với khách hàng."
+      ],
+      "correct": 1,
+      "explanation": "Theo Slide 9 (Chương 7), các mục tiêu định giá của doanh nghiệp du lịch bao gồm: tối đa hóa lợi nhuận, chiếm lĩnh thị phần, dẫn đầu về chất lượng, tồn tại và các mục tiêu khác.",
+      "distractors": {
+        "0": "Sai vì mục tiêu đúng là tối đa hóa lợi nhuận nói chung (không giới hạn chỉ trong ngắn hạn).",
+        "2": "Sai vì 'thay đổi chu kỳ sống của sản phẩm' không phải là mục tiêu định giá.",
+        "3": "Sai vì 'tăng khả năng ảnh hưởng với khách hàng' không nằm trong danh mục mục tiêu định giá."
+      }
+    },
+    {
+      "id": "TT_N2_03",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ1–73",
+      "topic": "Mục tiêu tồn tại trong định giá",
+      "type": "Lý thuyết",
+      "question": "Mục tiêu tồn tại chỉ được dùng để định giá trong trường hợp:",
+      "options": [
+        "doanh nghiệp thiếu luân chuyển về vốn, các khoản vay chưa được tất toán.",
+        "doanh nghiệp khó khăn, bị cạnh tranh và vào thời kỳ trái vụ.",
+        "chi phí sản xuất và phân phối thấp.",
+        "tạo thiện cảm với khách hàng."
+      ],
+      "correct": 1,
+      "explanation": "Mục tiêu tồn tại được sử dụng khi doanh nghiệp gặp khó khăn, dư thừa công suất vào thời kỳ trái vụ hoặc chịu áp lực cạnh tranh gay gắt, buộc phải hạ giá miễn sao bù đắp được biến phí và một phần định phí.",
+      "distractors": {
+        "0": "Sai vì đây là vấn đề quản trị tài chính nội bộ, không phải định nghĩa bối cảnh thị trường của mục tiêu tồn tại.",
+        "2": "Sai vì chi phí sản xuất và phân phối thấp là điều kiện để theo đuổi mục tiêu 'chiếm lĩnh thị phần'.",
+        "3": "Sai vì mục tiêu tồn tại mang tính phòng thủ cầm cự, không phải để tạo thiện cảm thuần túy."
+      }
+    },
+    {
+      "id": "TT_N2_04",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ1–74",
+      "topic": "Các yếu tố cần xem xét khi định giá",
+      "type": "Lý thuyết",
+      "question": "Yếu tố cần xem xét khi định giá là:",
+      "options": [
+        "mục tiêu định giá.",
+        "chi phí.",
+        "sự co giãn của cầu theo giá.",
+        "tất cả các phương án còn lại."
+      ],
+      "correct": 3,
+      "explanation": "Khi định giá dịch vụ du lịch, doanh nghiệp phải cân nhắc đồng bộ cả yếu tố bên trong (mục tiêu định giá, chi phí, marketing-mix) và yếu tố bên ngoài (sự co giãn của cầu theo giá, cạnh tranh, môi trường).",
+      "distractors": {
+        "0": "Sai vì chỉ nêu 1 yếu tố, chưa đầy đủ.",
+        "1": "Sai vì chỉ nêu 1 yếu tố, chưa đầy đủ.",
+        "2": "Sai vì chỉ nêu 1 yếu tố, chưa đầy đủ."
+      }
+    },
+    {
+      "id": "TT_N2_05",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ1–75",
+      "topic": "Nguyên tắc định giá trong du lịch",
+      "type": "Lý thuyết",
+      "question": "Phát biểu nào sau đây là ĐÚNG?",
+      "options": [
+        "Giá được tạo thành bởi tổng các chi phí cố định và chi phí biến đổi.",
+        "Định giá cần cân nhắc các yếu tố cạnh tranh và thị trường.",
+        "Giá là yếu tố duy nhất tạo ra chi phí và lợi nhuận.",
+        "Môi trường kinh tế ảnh hưởng ít đến việc định giá."
+      ],
+      "correct": 1,
+      "explanation": "Theo mô hình 3C (Slide 10, Chương 7), định giá không thể chỉ nhìn vào chi phí nội bộ mà bắt buộc phải cân nhắc yếu tố cạnh tranh (giá đối thủ) và thị trường (đánh giá giá trị của khách hàng).",
+      "distractors": {
+        "0": "Sai vì tổng chi phí cố định và biến đổi chỉ là 'Giá thành/Chi phí', chưa bao gồm lợi nhuận.",
+        "2": "Sai vì trong marketing-mix, Giá là yếu tố duy nhất trực tiếp tạo ra doanh thu/thu nhập, còn các yếu tố khác tạo chi phí.",
+        "3": "Sai vì môi trường kinh tế (lạm phát, suy thoái, thu nhập) ảnh hưởng rất mạnh đến quyết định định giá."
+      }
+    },
+    {
+      "id": "TT_N2_06",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ1–76",
+      "topic": "Ảnh hưởng của môi trường vĩ mô tới định giá",
+      "type": "Lý thuyết",
+      "question": "Yếu tố thuộc môi trường vĩ mô mà doanh nghiệp du lịch cần xem xét khi định giá là:",
+      "options": [
+        "các biến số của marketing – mix.",
+        "mục tiêu marketing.",
+        "quy định của chính phủ về kiểm soát mức giá, lệ phí liên quan đến xuất nhập cảnh.",
+        "tất cả các phương án còn lại."
+      ],
+      "correct": 2,
+      "explanation": "Quy định của chính phủ về kiểm soát giá, thuế, phí, lệ phí xuất nhập cảnh thuộc môi trường chính trị - pháp luật (môi trường vĩ mô bên ngoài doanh nghiệp).",
+      "distractors": {
+        "0": "Sai vì các biến số marketing-mix là yếu tố nội tại doanh nghiệp tự kiểm soát.",
+        "1": "Sai vì mục tiêu marketing là yếu tố bên trong doanh nghiệp.",
+        "3": "Sai vì A và B là yếu tố vi mô nội tại chứ không thuộc môi trường vĩ mô."
+      }
+    },
+    {
+      "id": "TT_N2_07",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ1–77",
+      "topic": "Các phương pháp định giá cơ bản",
+      "type": "Lý thuyết",
+      "question": "Một trong các phương pháp định giá trong kinh doanh du lịch là định giá:",
+      "options": [
+        "dựa trên chu kỳ sống của sản phẩm.",
+        "theo sản phẩm tăng thêm.",
+        "theo sản phẩm cốt lõi.",
+        "dựa vào lợi nhuận mục tiêu."
+      ],
+      "correct": 3,
+      "explanation": "Theo Slide 11 (Chương 7), 4 phương pháp định giá cơ bản gồm: (1) Cộng lời vào chi phí; (2) Theo lợi nhuận mục tiêu; (3) Theo giá trị cảm nhận của khách hàng; (4) Theo giá hiện hành.",
+      "distractors": {
+        "0": "Sai vì chu kỳ sống của sản phẩm dùng để hoạch định chiến lược marketing (Chương 4 & 6), không phải tên phương pháp định giá.",
+        "1": "Sai vì đây là cấp độ sản phẩm, không phải phương pháp định giá.",
+        "2": "Sai vì đây là cấp độ lợi ích sản phẩm, không phải phương pháp định giá."
+      }
+    },
+    {
+      "id": "TT_N2_08",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ1–78",
+      "topic": "Công thức định giá theo lợi nhuận mục tiêu",
+      "type": "Lý thuyết",
+      "question": "Giá dự kiến = Chi phí đơn vị + (Lợi nhuận trên vốn đầu tư/ số lượng tiêu thụ). Trên đây là công thức tính giá dự kiến theo phương pháp định giá theo:",
+      "options": [
+        "cách cộng lời vào chi phí.",
+        "cảm nhận của khách hàng.",
+        "lợi nhuận mục tiêu.",
+        "giá hiện hành."
+      ],
+      "correct": 2,
+      "explanation": "Theo Slide 13 (Chương 7), công thức Giá = Chi phí đơn vị + (Lợi nhuận trên vốn đầu tư / Số lượng tiêu thụ) là công thức của phương pháp định giá theo lợi nhuận mục tiêu.",
+      "distractors": {
+        "0": "Sai vì cộng lời vào chi phí có công thức: Chi phí đơn vị + Mức lãi dự kiến cho một đơn vị.",
+        "1": "Sai vì định giá theo cảm nhận dựa trên đánh giá giá trị của khách chứ không tính từ ROI.",
+        "3": "Sai vì định giá theo giá hiện hành căn cứ vào giá đối thủ cạnh tranh."
+      }
+    },
+    {
+      "id": "TT_N2_09",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ1–79",
+      "topic": "Các chính sách / chiến lược định giá",
+      "type": "Lý thuyết",
+      "question": "Chiến lược định giá trong kinh doanh du lịch bao gồm:",
+      "options": [
+        "điều chỉnh giá và định giá cho sản phẩm mới.",
+        "định giá trọn gói và thay đổi giá.",
+        "định giá cho toàn danh mục sản phẩm.",
+        "định giá cho sản phẩm theo mùa vụ và định giá trên nguyên tắc địa lý."
+      ],
+      "correct": 2,
+      "explanation": "Theo mục 7.2 (Slide 17, Chương 7), Các chính sách (chiến lược) định giá bao gồm hai nhóm chính là định giá cho sản phẩm mới và 'định giá cho toàn danh mục sản phẩm'.",
+      "distractors": {
+        "0": "Sai vì điều chỉnh giá thuộc mục 7.3 riêng biệt với chiến lược định giá ở mục 7.2.",
+        "1": "Sai vì thay đổi giá thuộc mục 7.4, không nằm trong mục 7.2.",
+        "3": "Sai vì định giá theo nguyên tắc địa lý thuộc mục 7.3 (Điều chỉnh giá)."
+      }
+    },
+    {
+      "id": "TT_N2_10",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ1–82",
+      "topic": "Các hình thức thay đổi giá",
+      "type": "Lý thuyết",
+      "question": "Các hình thức thay đổi giá gồm :",
+      "options": [
+        "thay đổi giá vì trái vụ.",
+        "thay đổi giá do đối thủ cạnh tranh tung ra sản phẩm mới.",
+        "cắt giảm giá vì muốn tăng mức tiêu thụ hoặc tăng giá bán vì chi phí gia tăng.",
+        "KHÔNG PHẢI các phương án còn lại."
+      ],
+      "correct": 2,
+      "explanation": "Theo Slide 31 (Chương 7), hai hình thức thay đổi giá chủ động của doanh nghiệp gồm: chủ động cắt giảm giá (khi thị phần giảm, muốn tăng tiêu thụ/khống chế thị trường) và chủ động tăng giá (khi lạm phát chi phí hoặc cầu vượt cung).",
+      "distractors": {
+        "0": "Sai vì giảm giá trái vụ thuộc 'Chiết khấu theo thời vụ' ở mục Điều chỉnh giá.",
+        "1": "Sai vì đây là phản ứng đối phó với sản phẩm mới chứ chưa bao quát đủ hai chiều tăng - giảm giá.",
+        "3": "Sai vì phương án C đã mô tả đúng hai hình thức thay đổi giá."
+      }
+    },
+    {
+      "id": "TT_N2_11",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ1–83",
+      "topic": "Các hình thức định giá phân biệt",
+      "type": "Lý thuyết",
+      "question": "Các hình thức định giá phân biệt gồm định giá:",
+      "options": [
+        "cho khách hàng mua số lượng lớn.",
+        "theo dạng sản phẩm và theo thời gian, địa điểm.",
+        "theo địa bàn kinh doanh.",
+        "theo nguyên tắc địa lý."
+      ],
+      "correct": 1,
+      "explanation": "Theo Slide 27 (Chương 7), 5 hình thức định giá phân biệt gồm: theo nhóm khách hàng, theo dạng sản phẩm, theo hình ảnh, theo địa điểm và theo thời gian.",
+      "distractors": {
+        "0": "Sai vì mua số lượng lớn là hình thức 'Chiết khấu vì mua số lượng lớn' (Slide 25).",
+        "2": "Sai vì 'theo địa bàn kinh doanh' không phải tên chuẩn trong 5 hình thức định giá phân biệt.",
+        "3": "Sai vì định giá theo nguyên tắc địa lý là mục 7.3.1 tách riêng với định giá phân biệt (7.3.4)."
+      }
+    },
+    {
+      "id": "TT_N2_12",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ2–34",
+      "topic": "So sánh Hớt váng nhanh và Hớt váng chậm",
+      "type": "Lý thuyết",
+      "question": "Điểm khác biệt cơ bản giữa chiến lược hớt váng nhanh và chiến lược hớt váng chậm là:",
+      "options": [
+        "chi phí khuyến mại.",
+        "giá bán.",
+        "lợi nhuận.",
+        "chi phí sản xuất."
+      ],
+      "correct": 0,
+      "explanation": "Theo ma trận Giá - Chi phí khuyến mại (Slide 40, Chương 4 & Slide 19, Chương 7), cả hớt váng nhanh và hớt váng chậm đều đặt GIÁ CAO; điểm khác biệt cơ bản giữa chúng là 'chi phí khuyến mại/xúc tiến' (hớt váng nhanh chi KM cao, hớt váng chậm chi KM thấp).",
+      "distractors": {
+        "1": "Sai vì cả hai chiến lược hớt váng đều áp dụng mức giá bán CAO.",
+        "2": "Sai vì biến số phân biệt trực tiếp trên ma trận chiến lược là chi phí khuyến mại chứ không phải lợi nhuận.",
+        "3": "Sai vì chi phí sản xuất không phải tiêu chí phân chia hớt váng nhanh và chậm."
+      }
+    },
+    {
+      "id": "TT_N2_13",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ2–71",
+      "topic": "Tâm lý khách hàng khi thiếu thông tin giá",
+      "type": "Lý thuyết",
+      "question": "Khi khách hàng thiếu thông tin về sản phẩm nhãn hiệu và giá của các đối thủ cạnh tranh họ sẽ hoài nghi về:",
+      "options": [
+        "chất lượng sản phẩm.",
+        "sự nhiệt tình của nhân viên tư vấn.",
+        "mối quan hệ giữa giá và chất lượng sản phẩm.",
+        "giá của sản phẩm."
+      ],
+      "correct": 2,
+      "explanation": "Do dịch vụ du lịch vô hình, khi thiếu thông tin so sánh về sản phẩm và giá của đối thủ, du khách thường lấy giá làm tín hiệu suy đoán và dễ hoài nghi về 'mối quan hệ giữa giá và chất lượng sản phẩm' (liệu đắt có xắt ra miếng hay rẻ có bị kém chất lượng).",
+      "distractors": {
+        "0": "Sai vì khách gắn trực tiếp sự nghi ngờ vào tương quan xứng đáng giữa mức giá bỏ ra và chất lượng nhận lại.",
+        "1": "Sai vì sự nhiệt tình của nhân viên chỉ cảm nhận được khi tiếp xúc, không phải điều khách suy diễn từ thông tin giá.",
+        "3": "Sai vì giá niêm yết đã hiển thị rõ, cái khách băn khoăn là giá đó có tương xứng chất lượng không."
+      }
+    },
+    {
+      "id": "TT_N2_14",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ2–72",
+      "topic": "Tính nhất quán của chính sách giá với marketing-mix",
+      "type": "Lý thuyết",
+      "question": "Chính sách giá phải nhất quán với chính sách marketing - mix khác trong du lịch vì:",
+      "options": [
+        "giá rẻ khách hàng sẽ hài lòng.",
+        "giá là bằng chứng vật chất thể hiện định vị sản phẩm của doanh nghiệp.",
+        "cảm nhận rủi ro về giá của khách hàng sẽ giảm.",
+        "sẽ nâng cao khả năng cạnh tranh của doanh nghiệp."
+      ],
+      "correct": 1,
+      "explanation": "Trong marketing du lịch (Chương 1 & Chương 7), giá cả là một 'bằng chứng vật chất' quan trọng thể hiện đẳng cấp, chất lượng và định vị sản phẩm; nếu khách sạn định vị 5 sao sang trọng nhưng lại bán giá rẻ mạt thì sẽ mâu thuẫn và phá vỡ định vị.",
+      "distractors": {
+        "0": "Sai vì nếu dịch vụ cao cấp mà bán giá quá rẻ, khách sẽ nghi ngờ chất lượng và không hài lòng.",
+        "2": "Sai vì lý do cốt lõi đòi hỏi giá phải khớp với sản phẩm, phân phối, xúc tiến là vì giá truyền tải định vị thương hiệu.",
+        "3": "Sai vì đây là hệ quả chung, chưa chỉ đúng vai trò truyền tải định vị của giá."
+      }
+    },
+    {
+      "id": "TT_N2_15",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ2–73",
+      "topic": "Ma trận chiến lược giá - chất lượng cho SP chất lượng cao",
+      "type": "Lý thuyết",
+      "question": "Với những sản phẩm có chất lượng cao, doanh nghiệp có thể sử dụng chiến lược giá nào?",
+      "options": [
+        "Chiến lược siêu giá, chiến lược giá trị cao và chiến lược giá trị siêu hạng.",
+        "Chiến lược giá cao, chiến lược giá trị tốt và chiến lược siêu giá.",
+        "Chiến lược thâm nhập nhanh và chiến lược giá hớt váng.",
+        "Chiến lược giá trị siêu hạng và chiến lược giá hớt váng."
+      ],
+      "correct": 0,
+      "explanation": "Theo ma trận Giá - Chất lượng (9 chiến lược của Philip Kotler), hàng ngang 'Chất lượng cao' tương ứng với 3 mức giá (Cao - Trung bình - Thấp) tạo thành 3 chiến lược: (1) Chiến lược siêu giá (giá cao - chất lượng cao), (2) Chiến lược giá trị cao (giá trung bình - chất lượng cao), và (3) Chiến lược giá trị siêu hạng (giá thấp - chất lượng cao).",
+      "distractors": {
+        "1": "Sai vì 'chiến lược giá cao' (overcharging) nằm ở nhóm chất lượng thấp/trung bình với giá cao, còn 'giá trị tốt' là chất lượng trung bình - giá thấp.",
+        "2": "Sai vì thâm nhập nhanh và hớt váng là chiến lược cho sản phẩm mới, không phải 3 ô hàng chất lượng cao trong ma trận 9 chiến lược.",
+        "3": "Sai vì ghép lẫn ô trong ma trận giá - chất lượng với chính sách giá sản phẩm mới."
+      }
+    },
+    {
+      "id": "TT_N2_16",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ2–74",
+      "topic": "Định giá theo cảm nhận của khách hàng",
+      "type": "Lý thuyết",
+      "question": "Doanh nghiệp khi định giá thường căn cứ chủ yếu dựa vào cảm nhận của khách hàng về giá trị và ít quan tâm hơn đến giá thành sản phẩm. Đó là phương pháp định giá nào?",
+      "options": [
+        "Định giá theo giá hiện hành.",
+        "Định giá theo lợi nhuận mục tiêu.",
+        "Định giá theo cảm nhận của khách hàng.",
+        "Định giá theo cách cộng lời vào chi phí."
+      ],
+      "correct": 2,
+      "explanation": "Theo Slide 14 (Chương 7), phương pháp 'Định giá theo giá trị cảm nhận của khách hàng' lấy đánh giá chủ quan của người mua về lợi ích sản phẩm làm gốc thay vì lấy giá thành sản xuất của doanh nghiệp làm xuất phát điểm.",
+      "distractors": {
+        "0": "Sai vì định giá theo giá hiện hành căn cứ chủ yếu vào giá của đối thủ cạnh tranh (Slide 15).",
+        "1": "Sai vì định giá theo lợi nhuận mục tiêu xuất phát từ chi phí đơn vị và tỷ suất ROI kỳ vọng.",
+        "3": "Sai vì cộng lời vào chi phí phụ thuộc hoàn toàn vào giá thành đơn vị sản phẩm."
+      }
+    },
+    {
+      "id": "TT_N2_17",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ2–75",
+      "topic": "Điều kiện mục tiêu chiếm lĩnh thị phần",
+      "type": "Lý thuyết",
+      "question": "Đối với thị trường nhạy cảm về giá, chi phí sản xuất và phân phối thấp là một trong những điều kiện để thực hiện mục tiêu định giá nào?",
+      "options": [
+        "Định giá nhằm tối đa hoa lợi nhuận.",
+        "Định giá nhằm chiếm lĩnh thị phần.",
+        "Định giá để dẫn đầu chất lượng.",
+        "Định giá nhằm mục tiêu tồn tại."
+      ],
+      "correct": 1,
+      "explanation": "Khi thị trường nhạy cảm về giá và doanh nghiệp có lợi thế chi phí sản xuất - phân phối thấp nhờ quy mô, doanh nghiệp có thể đặt giá thấp để thu hút số đông nhằm 'chiếm lĩnh thị phần' tối đa.",
+      "distractors": {
+        "0": "Sai vì tối đa hóa lợi nhuận thường đi kèm giá cao khi cầu ít co giãn.",
+        "2": "Sai vì dẫn đầu chất lượng đòi hỏi đầu tư chi phí cao để tạo đẳng cấp vượt trội và bán giá cao.",
+        "3": "Sai vì mục tiêu tồn tại dùng khi doanh nghiệp đang gặp khủng hoảng dư thừa công suất, không phải khi có lợi thế chi phí thấp mở rộng thị phần."
+      }
+    },
+    {
+      "id": "TT_N2_18",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ2–76",
+      "topic": "Lý do chủ động giảm giá bán",
+      "type": "Lý thuyết",
+      "question": "Lý do khiến doanh nghiệp phải chủ động giảm giá bán là gì?",
+      "options": [
+        "Thị phần của doanh nghiệp bị giảm sút do đối thủ cạnh tranh tấn công.",
+        "Chi phí sản xuất sản phẩm thay đổi.",
+        "Khách hàng thiếu trung thành với dịch vụ của doanh nghiệp.",
+        "Khi lạm phát suy giảm."
+      ],
+      "correct": 0,
+      "explanation": "Theo Slide 31 (Chương 7), doanh nghiệp chủ động cắt giảm giá trong 3 trường hợp: từ bỏ mức giá bám sát người dẫn đầu, khi thị phần bị giảm sút (do đối thủ cạnh tranh tấn công), hoặc muốn khống chế thị trường.",
+      "distractors": {
+        "1": "Sai vì 'chi phí thay đổi' quá chung chung (chi phí tăng sẽ dẫn tới tăng giá chứ không giảm giá).",
+        "2": "Sai vì khách hàng ít trung thành là đặc điểm chung của tiêu dùng du lịch, không phải lý do trực tiếp buộc cắt giảm giá.",
+        "3": "Sai vì lạm phát suy giảm không phải là trường hợp chủ động giảm giá được nêu trong bài giảng."
+      }
+    },
+    {
+      "id": "TT_N2_19",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ2–78",
+      "topic": "Bước đầu tiên đối phó thay đổi giá của đối thủ",
+      "type": "Lý thuyết",
+      "question": "Khi đối thủ cạnh tranh thay đổi giá, việc đầu tiên doanh nghiệp du lịch cần làm là gì?",
+      "options": [
+        "Giảm giá ngay để cạnh tranh.",
+        "Tăng các khuyến mại cho chương trình của mình.",
+        "Tìm hiểu lý do đối thủ thay đổi giá.",
+        "Tổ chức các chương trình trúng thưởng."
+      ],
+      "correct": 2,
+      "explanation": "Theo Slide 34 (Chương 7), khi đối thủ đổi giá, bước đầu tiên doanh nghiệp phải 'Tìm hiểu vấn đề' — tức tìm hiểu nguyên nhân/lý do đối thủ thay đổi giá, đây là thay đổi tạm thời hay lâu dài, trước khi chọn phương án đối phó.",
+      "distractors": {
+        "0": "Sai vì giảm giá phản ứng tức thì có thể kéo doanh nghiệp vào cuộc chiến giá thua lỗ không cần thiết.",
+        "1": "Sai vì tăng khuyến mại là một phương án đối phó sau khi đã tìm hiểu rõ nguyên nhân.",
+        "3": "Sai vì tổ chức trúng thưởng chỉ là một biện pháp khuyến mại ngắn hạn, không phải bước phân tích đầu tiên."
+      }
+    },
+    {
+      "id": "TT_N2_20",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ2–80",
+      "topic": "Bài tập tính giá cộng lời vào chi phí",
+      "type": "Lý thuyết",
+      "question": "Chi phí biến đổi cho một khách đi du lịch theo tour trọn gói là 1.800.000 đồng, chi phí cố định cho chuyến đi là 150.000.000 đồng, dự kiến số vé bán được là 100, doanh nghiệp muốn có mức lời 20% trên chi phí. Lúc đó, giá tour sẽ là:",
+      "options": [
+        "3.000.000đ.",
+        "3.750.000đ.",
+        "3.960.000đ.",
+        "4.750.000đ"
+      ],
+      "correct": 2,
+      "explanation": "Ta tính chi phí đơn vị cho 1 khách = Biến phí đơn vị + (Định phí / Số lượng vé) = 1.800.000 + (150.000.000 / 100) = 1.800.000 + 1.500.000 = 3.300.000 đồng. Với mức lời 20% trên chi phí, Giá tour = 3.300.000 × (1 + 20%) = 3.960.000 đồng.",
+      "distractors": {
+        "0": "Sai vì mức giá 3.000.000đ thấp hơn cả chi phí đơn vị thực tế (3.300.000đ), gây lỗ.",
+        "1": "Sai vì 3.750.000đ tương ứng công thức lấy lãi trên giá bán [3.300.000 / (1 - 0,2) = 4.125.000đ] hoặc tính sai phần định phí.",
+        "3": "Sai vì tính nhầm chi phí hoặc tỷ suất lợi nhuận vượt xa mức 20% trên chi phí."
+      }
+    },
+    {
+      "id": "TT_N2_21",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ2–81",
+      "topic": "Bài tập tính giá theo doanh số mục tiêu nhà hàng",
+      "type": "Lý thuyết",
+      "question": "Giả sử một nhà hàng có 120 chỗ ngồi, lãi dự kiến 400 triệu đồng/năm. Doanh số bán đạt mục tiêu trên là 17.472.000.000 đồng. Nhà hàng mở cửa 7 ngày/tuần, số tuần mở cửa trong năm là 52, số vòng quay chỗ ngồi là 2 lần/ngày. Hãy dự kiến mức giá trọn gói cho mỗi khách hàng/bữa ăn là:",
+      "options": [
+        "210.000đ.",
+        "200.000đ.",
+        "235.000đ.",
+        "195.000đ."
+      ],
+      "correct": 1,
+      "explanation": "Tổng số lượt khách phục vụ trong năm = 120 chỗ × 7 ngày/tuần × 52 tuần × 2 vòng quay/ngày = 87.360 lượt khách. Giá bình quân mỗi khách/bữa ăn = Doanh số mục tiêu / Tổng lượt khách = 17.472.000.000 / 87.360 = 200.000 đồng.",
+      "distractors": {
+        "0": "Sai vì nếu giá 210.000đ thì tổng doanh số sẽ đạt 18.345.600.000đ (cao hơn mục tiêu).",
+        "2": "Sai vì nếu giá 235.000đ thì doanh số vượt quá 20,5 tỷ đồng.",
+        "3": "Sai vì nếu giá 195.000đ thì doanh số chỉ đạt 17.035.200.000đ (không đạt mục tiêu)."
+      }
+    },
+    {
+      "id": "TT_N2_22",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ2–82",
+      "topic": "Định giá chủng loại sản phẩm",
+      "type": "Lý thuyết",
+      "question": "“Định giá cho những sản phẩm cùng loại, nhưng khác nhau về chất lượng, hoặc kiểu dáng, mẫu mã” là định giá cho:",
+      "options": [
+        "chủng loại sản phẩm.",
+        "danh mục sản phẩm.",
+        "sản phẩm bắt buộc.",
+        "các dịch vụ tùy chọn."
+      ],
+      "correct": 0,
+      "explanation": "Theo Slide 20 (Chương 7), 'Định giá chủng loại sản phẩm' là thiết lập các bậc giá khác nhau cho các sản phẩm nằm trong cùng một chủng loại nhưng khác biệt về chất lượng, hạng mức, kiểu dáng (ví dụ các hạng phòng khách sạn).",
+      "distractors": {
+        "1": "Sai vì 'danh mục sản phẩm' là tổng thể tất cả các nhóm chủng loại khác nhau (tên mục lớn 7.2.2).",
+        "2": "Sai vì định giá sản phẩm bắt buộc áp dụng cho sản phẩm phụ trợ bắt buộc phải mua kèm sản phẩm chính.",
+        "3": "Sai vì dịch vụ tùy chọn là dịch vụ cộng thêm khách tự do chọn mua hay không."
+      }
+    },
+    {
+      "id": "TT_N2_23",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ2–83",
+      "topic": "Định giá hai phần",
+      "type": "Lý thuyết",
+      "question": "Các công ty kinh doanh dịch vụ giải trí thường cố định phần dịch vụ chính và phần dịch vụ phụ trội sẽ thanh toán dựa trên nhu cầu của khách hàng. Họ đang sử dụng cách định giá nào?",
+      "options": [
+        "Định giá trọn gói.",
+        "Định giá cho dịch vụ tùy chọn.",
+        "Định giá hai phần.",
+        "Định giá cho sản phẩm chính."
+      ],
+      "correct": 2,
+      "explanation": "Theo Slide 20 (Chương 7), 'Định giá hai phần' tách cấu trúc giá thành 2 phần rõ rệt: một mức phí cố định ban đầu (vé vào cổng / phí cố định) và phần biến đổi thanh toán theo mức độ sử dụng dịch vụ thực tế.",
+      "distractors": {
+        "0": "Sai vì định giá trọn gói gộp tất cả vào một mức giá chung duy nhất từ đầu.",
+        "1": "Sai vì câu hỏi nhấn mạnh cấu trúc cố định phần chính + biến đổi phần phụ trội đặc trưng của 'Định giá hai phần'.",
+        "3": "Sai vì không có hình thức 'định giá cho sản phẩm chính' trong 6 chiến lược định giá danh mục."
+      }
+    },
+    {
+      "id": "TT_N2_24",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ3–21",
+      "topic": "Vận dụng chiến lược Thâm nhập nhanh",
+      "type": "Tình huống",
+      "question": "Một công ty du lịch mở tuyến du lịch mới Hà Nội - Bắc Kinh với giá khá hấp dẫn là 4 triệu đồng cho 5 ngày 4 đêm, với nhiều chương trình khuyến mại hấp dẫn kèm theo. Đây là biểu hiện của:",
+      "options": [
+        "chiến lược hớt váng chậm.",
+        "chiến lược hớt váng nhanh.",
+        "chiến lược thâm nhập chậm.",
+        "chiến lược thâm nhập nhanh."
+      ],
+      "correct": 3,
+      "explanation": "Mở tuyến tour mới với giá thấp hấp dẫn (4 triệu cho 5N4Đ) kết hợp nhiều chương trình khuyến mại/xúc tiến rầm rộ nhằm chiếm lĩnh thị phần nhanh chính là 'chiến lược thâm nhập nhanh' (Slide 18-19, Chương 7).",
+      "distractors": {
+        "0": "Sai vì hớt váng chậm đặt giá cao và chi khuyến mại thấp.",
+        "1": "Sai vì hớt váng nhanh đặt giá cao nhất có thể chứ không đặt giá thấp 4 triệu.",
+        "2": "Sai vì thâm nhập chậm áp dụng mức khuyến mại thấp, còn tình huống nêu rõ 'nhiều chương trình khuyến mại hấp dẫn kèm theo'."
+      }
+    },
+    {
+      "id": "TT_N2_25",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ3–37",
+      "topic": "Định giá phân biệt theo dạng sản phẩm",
+      "type": "Tình huống",
+      "question": "Một nhà hàng Nhật Bản ở Hà Nội vừa chào bán một loại rượu sa-kê mới. Chai rượu có dung tích 720ml, mang hình dáng cô gái Geisha nổi tiếng với giá 2.300.000đ, cao gấp 5 lần các chai sa-kê 720ml thông thường. Đây là định giá nào?",
+      "options": [
+        "Định giá vì mua số lượng lớn.",
+        "Định giá theo dạng sản phẩm.",
+        "Định giá theo nhóm khách hàng.",
+        "Định giá theo địa điểm."
+      ],
+      "correct": 1,
+      "explanation": "Theo Slide 27 (Chương 7), cùng dung tích 720ml nhưng thay đổi hình thức/kiểu dáng bao bì (chai hình cô gái Geisha) để định mức giá khác biệt gấp nhiều lần là 'Định giá theo dạng sản phẩm' (một hình thức của định giá phân biệt).",
+      "distractors": {
+        "0": "Sai vì khách mua chai lẻ đặc biệt chứ không phải giảm giá khi mua số lượng lớn.",
+        "2": "Sai vì giá áp dụng chung cho mọi đối tượng khách hàng chọn mua mẫu chai này.",
+        "3": "Sai vì bán tại cùng một nhà hàng ở Hà Nội, không chênh theo vị trí địa điểm."
+      }
+    },
+    {
+      "id": "TT_N2_26",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ3–38",
+      "topic": "Vận dụng Định giá theo giá hiện hành",
+      "type": "Tình huống",
+      "question": "Trong trường hợp cầu co giãn theo giá, tổng cầu không co giãn, nếu doanh nghiệp định giá theo giá hiện hành thì họ nên lựa chọn:",
+      "options": [
+        "định giá thấp hơn giá đối thủ.",
+        "định giá cao hơn giá đối thủ.",
+        "định giá cạnh tranh.",
+        "định giá thâm nhập."
+      ],
+      "correct": 0,
+      "explanation": "Khi cầu của riêng doanh nghiệp co giãn nhạy cảm theo giá nhưng tổng cầu thị trường không co giãn, hạ giá thấp hơn đối thủ sẽ hút khách hàng từ đối thủ chuyển sang mình giúp tăng mạnh thị phần và doanh thu.",
+      "distractors": {
+        "1": "Sai vì khi cầu co giãn theo giá, đặt giá cao hơn đối thủ sẽ khiến khách hàng bỏ sang đối thủ.",
+        "2": "Sai vì định giá ngang bằng đối thủ không tạo lợi thế hút khách khi cầu rất nhạy cảm với giá.",
+        "3": "Sai vì định giá thâm nhập là chiến lược giá cho sản phẩm mới, còn tình huống hỏi lựa chọn trong phương pháp 'định giá theo giá hiện hành'."
+      }
+    },
+    {
+      "id": "TT_N2_27",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ3–39",
+      "topic": "Định giá phân biệt theo thời gian",
+      "type": "Tình huống",
+      "question": "Một khu nghỉ dưỡng cao cấp tại Đà Nẵng đã đưa ra mức giá giảm tới 53% cho các Villa (1 -2 phòng ngủ) nếu khách đặt phòng vào những ngày trong tuần. Đây là cách định giá nào?",
+      "options": [
+        "Định giá khuyến mại.",
+        "Định giá phân biệt.",
+        "Chiết khấu.",
+        "Bớt giá."
+      ],
+      "correct": 1,
+      "explanation": "Theo Slide 27 & Slide 40 (Chương 7), việc áp dụng mức giá khác nhau cho cùng một loại Villa tùy thuộc vào thời điểm sử dụng dịch vụ (ngày trong tuần vắng khách vs cuối tuần cao điểm) là 'Định giá phân biệt' (cụ thể là định giá phân biệt theo thời gian).",
+      "distractors": {
+        "0": "Sai vì chính sách giá ngày thường - cuối tuần là cấu trúc giá phân biệt thường xuyên theo thời gian, không phải đợt khuyến mại ngắn hạn đột xuất.",
+        "2": "Sai vì chiết khấu áp dụng cho điều kiện thanh toán tiền mặt, số lượng lớn hoặc trung gian thương mại.",
+        "3": "Sai vì bớt giá là khoản giảm trừ đền bù sai sót dịch vụ hoặc hỗ trợ quảng cáo."
+      }
+    },
+    {
+      "id": "TT_N2_28",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ3–41",
+      "topic": "Vận dụng Định giá chủng loại sản phẩm",
+      "type": "Tình huống",
+      "question": "Một khách sạn tại Nha Trang định 3 mức giá khác nhau cho 3 loại phòng của khách sạn là Standard, Superior và Deluxe. Đây là biểu hiện của phương pháp định giá nào?",
+      "options": [
+        "Định giá với sản phẩm bắt buộc.",
+        "Định giá chủng loại.",
+        "Định giá sản phẩm phụ.",
+        "Định giá cho các dịch vụ tuỳ chọn."
+      ],
+      "correct": 1,
+      "explanation": "Standard, Superior và Deluxe là các cấp bậc phòng nằm trong cùng chủng loại dịch vụ lưu trú của khách sạn; việc định 3 bậc giá tương ứng chính là 'Định giá chủng loại' (Slide 20, Chương 7).",
+      "distractors": {
+        "0": "Sai vì khách chỉ thuê 1 hạng phòng mình chọn chứ không bị bắt buộc mua kèm sản phẩm khác.",
+        "2": "Sai vì các hạng phòng là sản phẩm kinh doanh chính, không phải sản phẩm phụ.",
+        "3": "Sai vì đây là các hạng phòng lưu trú cốt lõi chứ không phải tiện ích tùy chọn đi kèm."
+      }
+    },
+    {
+      "id": "TT_N2_29",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ3–43",
+      "topic": "Cơ sở của phương pháp định giá trọn gói",
+      "type": "Lý thuyết",
+      "question": "Cơ sở của phương pháp định giá trọn gói trong du lịch là:",
+      "options": [
+        "nâng cao chất lượng dịch vụ.",
+        "tính cạnh tranh về giá của doanh nghiệp.",
+        "thặng dư tiêu dùng của khách hàng.",
+        "tối đa hóa hiệu quả sử dụng cơ sở vật chất của doanh nghiệp."
+      ],
+      "correct": 2,
+      "explanation": "Về mặt kinh tế học marketing, cơ sở của định giá trọn gói là khai thác và chuyển hóa 'thặng dư tiêu dùng của khách hàng' giữa các dịch vụ thành phần để bán được nhiều dịch vụ hơn với tổng lợi nhuận cao hơn bán rời từng món.",
+      "distractors": {
+        "0": "Sai vì nâng cao chất lượng dịch vụ là mục tiêu vận hành, không phải cơ sở kinh tế học của định giá gộp gói.",
+        "1": "Sai vì tính cạnh tranh giá chỉ là biểu hiện bên ngoài khi so giá gói với mua lẻ.",
+        "3": "Sai vì tối đa hóa hiệu quả CSVC là hệ quả đạt được khi bán trọn gói lúc trái vụ, không phải cơ sở định giá gốc."
+      }
+    },
+    {
+      "id": "TT_N2_30",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ3–44",
+      "topic": "Vận dụng Định giá hớt váng",
+      "type": "Tình huống",
+      "question": "Một khu nghỉ dưỡng cao cấp tại Đà Nẵng định giá loại phòng hạng sang, 70m2, hướng biển với giá 811USD khi mới tung ra thị trường. Giá cao gấp 2 các phòng với mức dịch vụ tương tự tại Đà Nẵng. Đây là cách định giá nào?",
+      "options": [
+        "Định giá hớt váng.",
+        "Định giá thâm nhập.",
+        "Định giá khác biệt.",
+        "Định giá trọn gói."
+      ],
+      "correct": 0,
+      "explanation": "Theo Slide 18 (Chương 7), khi mới tung sản phẩm cao cấp ra thị trường và đặt mức giá cao nhất có thể (811 USD, gấp đôi mặt bằng tương tự) để thu lãi gộp tối đa từ nhóm khách ít nhạy cảm giá, đó là 'Định giá hớt váng'.",
+      "distractors": {
+        "1": "Sai vì định giá thâm nhập đặt giá thấp nhất có thể để chiếm thị phần nhanh.",
+        "2": "Sai vì không có thuật ngữ 'định giá khác biệt' (chỉ có định giá phân biệt nhưng ở đây là định giá sản phẩm mới tung ra thị trường).",
+        "3": "Sai vì đây là mức giá cho riêng loại phòng 70m2 hướng biển chứ không phải gói combo nhiều dịch vụ."
+      }
+    },
+    {
+      "id": "TT_N2_31",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 2: Giá và chính sách định giá",
+      "sourceRef": "CĐ3–45",
+      "topic": "Vận dụng Định giá theo sản phẩm bắt buộc",
+      "type": "Tình huống",
+      "question": "Tại nhà hàng thuộc một công viên giải trí ở Đà Nẵng, giá buffet được bán là 350.000 đồng /suất. Giá bao gồm: vé vào cổng công viên, vé ăn buffet tự chọn và nước ngọt miễn phí cho khách hàng. Đây là cách định giá nào?",
+      "options": [
+        "Định giá trọn gói.",
+        "Định giá theo sản phẩm bắt buộc.",
+        "Định giá hai phần.",
+        "Định giá dịch vụ tùy chọn."
+      ],
+      "correct": 1,
+      "explanation": "Theo đáp án chuẩn của học phần (CĐ3–45), nhà hàng nằm bên trong công viên giải trí nên để vào ăn buffet bắt buộc phải kèm vé vào cổng công viên trong mức giá 350.000đ/suất — đây là hình thức 'Định giá theo sản phẩm bắt buộc'.",
+      "distractors": {
+        "0": "Sai theo đáp án bài giảng: vé cổng công viên là điều kiện bắt buộc đi kèm để tiếp cận nhà hàng bên trong nên xếp vào sản phẩm bắt buộc.",
+        "2": "Sai vì khách trả 1 mức giá 350.000đ chứ không tách phí cố định + phí biến đổi.",
+        "3": "Sai vì các hạng mục trong suất 350.000đ đều đi kèm sẵn, không phải dịch vụ tùy chọn."
+      }
+    },
+    {
+      "id": "TT_N3_01",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 3: Chiết khấu, chiết giá, bớt giá và khuyến mại",
+      "sourceRef": "CĐ1–80",
+      "topic": "Các hình thức điều chỉnh giá",
+      "type": "Lý thuyết",
+      "question": "Các hình thức điều chỉnh giá bao gồm:",
+      "options": [
+        "định giá theo nguyên tắc địa lý.",
+        "chiết giá và bớt giá.",
+        "định giá khuyến mại.",
+        "tất cả các phương án còn lại."
+      ],
+      "correct": 3,
+      "explanation": "Theo Slide 23 (Chương 7), các hình thức điều chỉnh giá bao gồm: định giá theo nguyên tắc địa lý, chiết giá và bớt giá, định giá khuyến mại, và định giá phân biệt.",
+      "distractors": {
+        "0": "Sai vì mới chỉ nêu 1 trong 4 hình thức điều chỉnh giá.",
+        "1": "Sai vì mới chỉ nêu 1 trong 4 hình thức điều chỉnh giá.",
+        "2": "Sai vì mới chỉ nêu 1 trong 4 hình thức điều chỉnh giá."
+      }
+    },
+    {
+      "id": "TT_N3_02",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 3: Chiết khấu, chiết giá, bớt giá và khuyến mại",
+      "sourceRef": "CĐ1–81",
+      "topic": "Các hình thức chiết giá",
+      "type": "Lý thuyết",
+      "question": "Các hình thức chiết giá gồm chiết giá:",
+      "options": [
+        "vì trả tiền mặt, vì mua số lượng lớn, chiết khấu thương mại.",
+        "theo các đợt bán hàng đặc biệt, vì mua trả góp.",
+        "theo thời gian, địa điểm.",
+        "vì giá xăng dầu giảm."
+      ],
+      "correct": 0,
+      "explanation": "Theo Slide 25 (Chương 7), các hình thức chiết giá/chiết khấu gồm: chiết giá vì trả tiền mặt, chiết khấu vì mua số lượng lớn, chiết khấu thương mại, chiết khấu theo thời vụ.",
+      "distractors": {
+        "1": "Sai vì đợt bán hàng đặc biệt và bán trả góp thuộc 'Định giá khuyến mại' (Slide 26).",
+        "2": "Sai vì theo thời gian, địa điểm thuộc 'Định giá phân biệt' (Slide 27).",
+        "3": "Sai vì không có hình thức chiết giá vì giá xăng dầu giảm."
+      }
+    },
+    {
+      "id": "TT_N3_03",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 3: Chiết khấu, chiết giá, bớt giá và khuyến mại",
+      "sourceRef": "CĐ2–77",
+      "topic": "Chiết giá vì mua số lượng lớn",
+      "type": "Lý thuyết",
+      "question": "Khi định giá cho sản phẩm, công ty lữ hành thường đưa ra mức giá rẻ hơn đối với đoàn trên 30 người. Đây là hình thức:",
+      "options": [
+        "chiết khấu thương mại.",
+        "định giá phân biệt.",
+        "chiết giá vì mua số lượng lớn.",
+        "định giá khuyến mại để lôi kéo khách hàng."
+      ],
+      "correct": 2,
+      "explanation": "Giảm giá đơn vị cho khách hàng đặt mua số lượng lớn (đoàn trên 30 người) để khuyến khích mua nhiều hơn chính là 'chiết giá/chiết khấu vì mua số lượng lớn' (Slide 25, Chương 7).",
+      "distractors": {
+        "0": "Sai vì chiết khấu thương mại dành cho các đại lý trung gian thực hiện chức năng bán hàng.",
+        "1": "Sai vì sự giảm giá ở đây căn cứ vào ngưỡng số lượng (trên 30 người) chứ không phân biệt theo đặc điểm nhóm khách hay thời gian.",
+        "3": "Sai vì đây là chính sách chiết giá theo sản lượng thường xuyên, không phải chương trình khuyến mại ngắn hạn."
+      }
+    },
+    {
+      "id": "TT_N3_04",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 3: Chiết khấu, chiết giá, bớt giá và khuyến mại",
+      "sourceRef": "CĐ2–84",
+      "topic": "Chiết giá vì trả tiền mặt",
+      "type": "Lý thuyết",
+      "question": "Cách thức khách sạn khấu trừ 2% -3% tiền phải trả cho một doanh nghiệp thuê phòng lưu trú và hội thảo ở khách sạn nếu trả ngay bằng tiền mặt là hình thức:",
+      "options": [
+        "chiết khấu thương mại.",
+        "chiết giá vì mua với số lượng lớn.",
+        "chiết giá vì trả tiền mặt.",
+        "bớt giá."
+      ],
+      "correct": 2,
+      "explanation": "Theo Slide 25 (Chương 7), việc giảm trừ 2%–3% hóa đơn cho khách hàng thanh toán ngay bằng tiền mặt (hoặc trả sớm trước hạn) là 'chiết giá vì trả tiền mặt'.",
+      "distractors": {
+        "0": "Sai vì doanh nghiệp thuê phòng hội thảo là khách hàng tổ chức tiêu dùng trực tiếp, không phải đại lý trung gian.",
+        "1": "Sai vì điều kiện giảm 2%–3% là trả ngay bằng tiền mặt chứ không phải ngưỡng số lượng phòng.",
+        "3": "Sai vì bớt giá dùng để bù đắp sai sót chất lượng hoặc khi đối tác quảng bá giúp khách sạn."
+      }
+    },
+    {
+      "id": "TT_N3_05",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 3: Chiết khấu, chiết giá, bớt giá và khuyến mại",
+      "sourceRef": "CĐ2–85",
+      "topic": "Chiết giá tâm lý",
+      "type": "Lý thuyết",
+      "question": "“Đầu tiên định giá sản phẩm cao, sau đó giảm giá bán để thu hút khách” là hình thức:",
+      "options": [
+        "chiết giá tâm lý.",
+        "định giá lỗ.",
+        "định giá cho những đợt bán hàng đặc biệt.",
+        "định giá theo hình ảnh."
+      ],
+      "correct": 0,
+      "explanation": "Theo Slide 26 (Chương 7), 'Chiết giá tâm lý' là kỹ thuật định giá khuyến mại bằng cách đưa ra một mức giá gốc cao giả định rồi công bố giảm giá mạnh để tạo cảm giác món hời thu hút khách.",
+      "distractors": {
+        "1": "Sai vì định giá lỗ là hạ giá một số mặt hàng xuống dưới giá vốn để kéo khách mua thêm sản phẩm khác.",
+        "2": "Sai vì đợt bán hàng đặc biệt là giảm giá nhân sự kiện/mùa vụ cụ thể.",
+        "3": "Sai vì định giá theo hình ảnh thuộc nhóm định giá phân biệt (cùng sản phẩm gắn 2 nhãn hiệu giá khác nhau)."
+      }
+    },
+    {
+      "id": "TT_N3_06",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 3: Chiết khấu, chiết giá, bớt giá và khuyến mại",
+      "sourceRef": "CĐ2–86",
+      "topic": "Bớt giá trong điều chỉnh giá",
+      "type": "Lý thuyết",
+      "question": "Các khách sạn có thể giảm giá phòng cho các phóng viên báo chí khi họ tham gia quảng cáo cho khách sạn. Hoặc trong một số trường hợp, khi khách phàn nàn chất lượng dịch vụ mà doanh nghiệp sai sót, họ có thể giảm giá bán cho khách... Đó là hình thức:",
+      "options": [
+        "chiếu khấu theo thời vụ.",
+        "chiết khấu thương mại.",
+        "bớt giá.",
+        "khuyến mại."
+      ],
+      "correct": 2,
+      "explanation": "Theo Slide 25 (Chương 7), 'Bớt giá' là khoản giảm trực tiếp trên giá niêm yết nhằm đền bù khi chất lượng dịch vụ có sai sót hoặc khi người mua tham gia hỗ trợ quảng bá/xúc tiến cho khách sạn.",
+      "distractors": {
+        "0": "Sai vì chiết khấu thời vụ áp dụng cho khách đặt dịch vụ vào mùa thấp điểm trái vụ.",
+        "1": "Sai vì chiết khấu thương mại dành cho đại lý bán hàng trong kênh phân phối.",
+        "3": "Sai vì khuyến mại là biện pháp kích cầu ngắn hạn đại trà chứ không phải giảm trừ đền bù sai sót riêng lẻ."
+      }
+    },
+    {
+      "id": "TT_N3_07",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 3: Chiết khấu, chiết giá, bớt giá và khuyến mại",
+      "sourceRef": "CĐ3–36",
+      "topic": "Định giá theo nhóm khách hàng",
+      "type": "Tình huống",
+      "question": "Một công ty dịch vụ lữ hành quyết định triển khai sản phẩm tour sinh thái, với mức giảm từ 15 - 20% chỉ dành cho nhóm khách sinh viên trong các chuyến đi Đà Lạt. Đây là các định giá khuyến mại nào?",
+      "options": [
+        "Định giá vì mua số lượng lớn.",
+        "Định giá theo dạng sản phẩm.",
+        "Định giá theo nhóm khách hàng.",
+        "Định giá theo địa điểm."
+      ],
+      "correct": 2,
+      "explanation": "Theo Slide 27 (Chương 7), việc áp dụng mức giá ưu đãi giảm 15–20% chỉ dành riêng cho một đối tượng xác định là sinh viên chính là 'Định giá theo nhóm khách hàng'.",
+      "distractors": {
+        "0": "Sai vì ưu đãi dựa trên thân phận sinh viên chứ không dựa trên số lượng vé mua.",
+        "1": "Sai vì chương trình tour sinh thái không thay đổi kiểu dáng hay phiên bản sản phẩm.",
+        "3": "Sai vì cùng một tuyến tour Đà Lạt chứ không phân biệt vị trí chỗ ngồi hay hướng phòng."
+      }
+    },
+    {
+      "id": "TT_N3_08",
+      "chapter": 7,
+      "isFocus": true,
+      "focusGroup": "Nhóm 3: Chiết khấu, chiết giá, bớt giá và khuyến mại",
+      "sourceRef": "CĐ3–42",
+      "topic": "Định giá khuyến mại nhân sự kiện đặc biệt",
+      "type": "Tình huống",
+      "question": "Nhân dịp kỷ niệm 10 năm thành lập, một khách sạn cao cấp tại Hà Nội quyết định đưa ra chương trình tri ân khách hàng, giảm giá phòng 30%. Đây là hình thức:",
+      "options": [
+        "định giá khuyến mại.",
+        "định giá phân biệt.",
+        "chiết khấu thương mại.",
+        "chiết giá tâm lý."
+      ],
+      "correct": 0,
+      "explanation": "Theo Slide 26 (Chương 7), giảm giá phòng 30% trong đợt bán hàng đặc biệt (kỷ niệm 10 năm thành lập) để kích thích nhu cầu ngắn hạn thuộc hình thức 'định giá khuyến mại'.",
+      "distractors": {
+        "1": "Sai vì ưu đãi áp dụng chung cho mọi khách hàng nhân dịp kỷ niệm chứ không phân biệt theo nhóm tuổi, vị trí hay dạng sản phẩm.",
+        "2": "Sai vì chương trình tri ân hướng tới khách hàng lưu trú chứ không phải chiết khấu cho đại lý.",
+        "3": "Sai vì đây là giảm giá thật từ giá phòng niêm yết nhân kỷ niệm, không phải nâng giá ảo trước rồi hạ."
+      }
+    },
+    {
+      "id": "TT_N3_09",
+      "chapter": 9,
+      "isFocus": true,
+      "focusGroup": "Nhóm 3: Chiết khấu, chiết giá, bớt giá và khuyến mại",
+      "sourceRef": "CĐ1–104",
+      "topic": "Khái niệm Khuyến mại",
+      "type": "Lý thuyết",
+      "question": "Phát biểu nào sau đây là ĐÚNG?",
+      "options": [
+        "Khuyến mại là cải thiện dài hạn các điều kiện mua hàng nhằm giúp làm cho nó hấp dẫn hơn, nhờ đó thúc đẩy lâu dài mức tiêu thụ sản phẩm.",
+        "Khuyến mại là cải thiện tạm thời các điều kiện mua hàng nhằm giúp làm cho nó hấp dẫn hơn, nhờ đó thúc đẩy lâu dài mức tiêu thụ sản phẩm.",
+        "Khuyến mại là cải thiện dài hạn các điều kiện mua hàng nhằm giúp làm cho nó hấp dẫn hơn, nhờ đó thúc đẩy ngay lập tức mức tiêu thụ sản phẩm.",
+        "Khuyến mại là cải thiện tạm thời các điều kiện mua hàng nhằm giúp làm cho nó hấp dẫn hơn, nhờ đó thúc đẩy ngay lập tức mức tiêu thụ sản phẩm."
+      ],
+      "correct": 3,
+      "explanation": "Theo Slide 31 & Slide 60 (Chương 9), bản chất của Khuyến mại là sự cải thiện TẠM THỜI (ngắn hạn) các điều kiện mua hàng nhằm làm cho sản phẩm hấp dẫn hơn, qua đó kích thích thúc đẩy NGAY LẬP TỨC mức tiêu thụ trong ngắn hạn.",
+      "distractors": {
+        "0": "Sai ở cả hai vế: khuyến mại không cải thiện dài hạn và không thúc đẩy lâu dài.",
+        "1": "Sai ở vế sau: khuyến mại thúc đẩy ngay lập tức trong ngắn hạn chứ không phải lâu dài.",
+        "2": "Sai ở vế đầu: khuyến mại chỉ là cải thiện tạm thời các điều kiện mua hàng."
+      }
+    },
+    {
+      "id": "TT_N3_10",
+      "chapter": 9,
+      "isFocus": true,
+      "focusGroup": "Nhóm 3: Chiết khấu, chiết giá, bớt giá và khuyến mại",
+      "sourceRef": "CĐ2–79",
+      "topic": "Các hình thức khuyến mại - Giải thưởng",
+      "type": "Lý thuyết",
+      "question": "“Một hãng hàng không trao 01 voucher du lịch miễn phí cho khách hàng quốc tế thứ 6 triệu đến Việt Nam” là hình thức khuyến mại:",
+      "options": [
+        "bán rẻ theo giá trọn gói.",
+        "phần thưởng.",
+        "giải thưởng.",
+        "thưởng."
+      ],
+      "correct": 2,
+      "explanation": "Theo Slide 34 (Chương 9), việc trao tặng quà có giá trị cho vị khách may mắn đạt mốc đặc biệt (vị khách thứ 6 triệu) mang tính sự kiện/may mắn được xếp vào hình thức khuyến mại 'giải thưởng'.",
+      "distractors": {
+        "0": "Sai vì khách không phải mua gói combo dịch vụ nào để được giảm giá.",
+        "1": "Sai vì phần thưởng thường gắn với khách hàng thường xuyên tích lũy điểm/lần mua.",
+        "3": "Sai vì 'thưởng' (bonus/premium) là tặng kèm hàng hóa/dịch vụ thêm khi khách mua sản phẩm."
+      }
+    },
+    {
+      "id": "TT_N3_11",
+      "chapter": 9,
+      "isFocus": true,
+      "focusGroup": "Nhóm 3: Chiết khấu, chiết giá, bớt giá và khuyến mại",
+      "sourceRef": "CĐ2–91",
+      "topic": "Khuyến mại với trung gian phân phối",
+      "type": "Lý thuyết",
+      "question": "Các hình thức khuyến mại nhằm vào các trung gian phân phối là gì?",
+      "options": [
+        "Chiết giá, hỗ trợ, thêm hàng hóa.",
+        "Dùng thử, chiết giá, tặng voucher.",
+        "Hỗ trợ, liên kết khuyến mại, dùng thử.",
+        "Khuyến mại chéo, chiết giá, hỗ trợ."
+      ],
+      "correct": 0,
+      "explanation": "Theo Slide 35–36 (Chương 9), 3 hình thức khuyến mại chủ yếu dành cho trung gian phân phối gồm: Chiết giá, Hỗ trợ và Thêm sản phẩm (thêm hàng hóa/suất miễn phí).",
+      "distractors": {
+        "1": "Sai vì dùng thử và tặng voucher (phiếu mua hàng) là hình thức khuyến mại cho người tiêu dùng cuối cùng.",
+        "2": "Sai vì liên kết khuyến mại và dùng thử hướng tới người tiêu dùng cuối cùng.",
+        "3": "Sai vì khuyến mại chéo (liên kết khuyến mại) nằm trong nhóm khuyến mại cho người tiêu dùng cuối cùng (Slide 34)."
+      }
+    },
+    {
+      "id": "TT_N3_12",
+      "chapter": 9,
+      "isFocus": true,
+      "focusGroup": "Nhóm 3: Chiết khấu, chiết giá, bớt giá và khuyến mại",
+      "sourceRef": "CĐ2–103",
+      "topic": "Nguyên nhân xu hướng tăng ngân sách khuyến mại",
+      "type": "Lý thuyết",
+      "question": "Ngày nay, các doanh nghiệp thường cân nhắc xem xét ngân sách cho quảng cáo mà dành nhiều hơn cho khuyến mại, nghĩa là chú trọng hơn đến ngắn hạn là vì lý do nào?",
+      "options": [
+        "Khách hàng đứng trước nhiều sự lựa chọn hơn nên ít trung thành hơn.",
+        "Quyền lực của các nhà phân phối đối với nhà sản xuất ngày càng giảm.",
+        "Thị trường tăng trưởng mạnh.",
+        "Tất cả các phương án còn lại."
+      ],
+      "correct": 0,
+      "explanation": "Trong bối cảnh cạnh tranh gay gắt, khách du lịch đứng trước vô số lựa chọn điểm đến, khách sạn và tour tương đồng nên ngày càng ít trung thành với một nhãn hiệu, buộc doanh nghiệp phải tăng chi cho khuyến mại để chốt đơn ngắn hạn.",
+      "distractors": {
+        "1": "Sai vì thực tế quyền lực của các nhà phân phối (nhất là các OTA lớn) ngày càng TĂNG lên chứ không giảm.",
+        "2": "Sai vì khi thị trường bão hòa/tăng trưởng chậm lại mới buộc phải đẩy mạnh khuyến mại kích cầu ngắn hạn.",
+        "3": "Sai vì B và C đều ngược với thực tế."
+      }
+    },
+    {
+      "id": "TT_N3_13",
+      "chapter": 9,
+      "isFocus": true,
+      "focusGroup": "Nhóm 3: Chiết khấu, chiết giá, bớt giá và khuyến mại",
+      "sourceRef": "CĐ3–47",
+      "topic": "Vận dụng nhận diện công cụ Khuyến mại",
+      "type": "Tình huống",
+      "question": "Hướng tới kỷ niệm ngày Nhà giáo Việt Nam 20/11, một công ty dịch vụ du lịch đã giảm giá tới 40% tour cho các giáo viên của một trường học trong tháng 8, công ty này đang sử dụng công cụ xúc tiến nào?",
+      "options": [
+        "Quảng cáo.",
+        "Khuyến mại.",
+        "Bán hàng cá nhân.",
+        "Quan hệ công chúng."
+      ],
+      "correct": 1,
+      "explanation": "Giảm giá trực tiếp 40% trong một khoảng thời gian giới hạn (tháng 8) để kích thích mua tour ngay lập tức là công cụ 'Khuyến mại' (Slide 31, Chương 9).",
+      "distractors": {
+        "0": "Sai vì quảng cáo là truyền tải thông tin khuếch trương thương hiệu qua phương tiện truyền thông, không phải hành động giảm giá 40%.",
+        "2": "Sai vì bán hàng cá nhân là cuộc đối thoại trực tiếp giới thiệu dịch vụ của nhân viên bán hàng.",
+        "3": "Sai vì quan hệ công chúng là hoạt động gây thiện cảm phi thương mại (tin tức, sự kiện cộng đồng...)."
+      }
+    },
+    {
+      "id": "TT_N3_14",
+      "chapter": 9,
+      "isFocus": true,
+      "focusGroup": "Nhóm 3: Chiết khấu, chiết giá, bớt giá và khuyến mại",
+      "sourceRef": "CĐ3–49",
+      "topic": "Vận dụng hình thức khuyến mại Thưởng",
+      "type": "Tình huống",
+      "question": "Một khách sạn mới khai trương nên để thu hút khách hàng đã đưa ra chính sách không tính tiền giặt là cho khách khi khách thuê phòng khách sạn trong thời gian từ 1/8 -1/9. Đây là hình thức khuyến mại nào?",
+      "options": [
+        "Giảm giá.",
+        "Phần thưởng.",
+        "Giải thưởng.",
+        "Thưởng."
+      ],
+      "correct": 3,
+      "explanation": "Theo Slide 34 (Chương 9), việc tặng kèm thêm một dịch vụ/hàng hóa miễn phí (miễn phí giặt là) khi khách mua dịch vụ chính (thuê phòng) trong đợt kích cầu là hình thức khuyến mại 'Thưởng' (Bonus/Premium).",
+      "distractors": {
+        "0": "Sai vì giá phòng giữ nguyên, khách được tặng thêm dịch vụ giặt là miễn phí.",
+        "1": "Sai vì phần thưởng là ưu đãi tích lũy dành cho khách hàng thường xuyên (loyalty).",
+        "2": "Sai vì giải thưởng gắn với yếu tố may mắn/bốc thăm/sự kiện cột mốc, không áp dụng cho mọi khách thuê phòng từ 1/8–1/9."
+      }
     }
   ]
 };
@@ -5362,11 +6976,18 @@
     function getFilteredPool() {
       const all = getAllQuestions();
       const typeFilter = document.getElementById("select-q-type").value;
+      const scopeFilter = document.getElementById("select-q-scope") ? document.getElementById("select-q-scope").value : "all";
       return all.filter(q => {
         if (!appState.selectedChapters.has(Number(q.chapter))) return false;
         if (typeFilter !== "all" && q.type !== typeFilter) return false;
+        if (scopeFilter === "focus" && !q.isFocus) return false;
+        if (scopeFilter === "base" && q.isFocus) return false;
         return true;
       });
+    }
+
+    function getFocusQuestions() {
+      return getAllQuestions().filter(q => Boolean(q.isFocus));
     }
 
     function updateHeaderBadges() {
@@ -5374,7 +6995,10 @@
       // Keep only valid IDs
       const validWrong = Array.from(appState.wrongSet).filter(id => allIds.has(id));
       const validStar = Array.from(appState.starredSet).filter(id => allIds.has(id));
+      const focusTotal = getFocusQuestions().length;
 
+      document.getElementById("badge-focus-count").textContent = focusTotal;
+      document.getElementById("focus-total-pill").textContent = focusTotal + " câu";
       document.getElementById("badge-wrong-count").textContent = validWrong.length;
       document.getElementById("badge-star-count").textContent = validStar.length;
       document.getElementById("btn-header-wrong").disabled = validWrong.length === 0;
@@ -5402,19 +7026,23 @@
 
     function renderSetupScreen() {
       const all = getAllQuestions();
+      const focusCount = getFocusQuestions().length;
+      const baseCount = INITIAL_BANK_DATA.questions.length - focusCount;
       const customCount = appState.customQuestions.length;
 
       document.getElementById("stat-total-bank").textContent = all.length;
       document.getElementById("stat-bank-breakdown").textContent =
         customCount > 0
-          ? INITIAL_BANK_DATA.questions.length + " câu gốc + " + customCount + " câu nạp thêm"
-          : INITIAL_BANK_DATA.questions.length + " câu gốc • 10 chương";
+          ? baseCount + " nền tảng + " + focusCount + " trọng tâm + " + customCount + " nạp thêm"
+          : baseCount + " nền tảng + " + focusCount + " trọng tâm";
 
       // Count per chapter
       const countByCh = {};
-      CHAPTERS.forEach(c => { countByCh[c.id] = 0; });
+      const focusByCh = {};
+      CHAPTERS.forEach(c => { countByCh[c.id] = 0; focusByCh[c.id] = 0; });
       all.forEach(q => {
         countByCh[q.chapter] = (countByCh[q.chapter] || 0) + 1;
+        if (q.isFocus) focusByCh[q.chapter] = (focusByCh[q.chapter] || 0) + 1;
       });
 
       const grid = document.getElementById("chapters-grid");
@@ -5428,6 +7056,10 @@
           masteryText = "Tỷ lệ đúng: " + pct + "% (" + hist.correct + "/" + hist.total + ")";
         }
 
+        const totalCh = countByCh[ch.id] || 0;
+        const fcCh = focusByCh[ch.id] || 0;
+        const countLabel = fcCh > 0 ? totalCh + " câu (" + fcCh + " TT)" : totalCh + " câu";
+
         const item = document.createElement("div");
         item.className = "chapter-item" + (isSelected ? " selected" : "");
         item.dataset.chid = ch.id;
@@ -5436,7 +7068,7 @@
           '<div class="chapter-meta">' +
             '<div class="chapter-top-row">' +
               '<span class="chapter-code">' + escapeHtml(ch.code) + '</span>' +
-              '<span class="chapter-qcount">' + (countByCh[ch.id] || 0) + ' câu</span>' +
+              '<span class="chapter-qcount">' + escapeHtml(countLabel) + '</span>' +
             '</div>' +
             '<div class="chapter-name">' + escapeHtml(ch.title) + '</div>' +
             '<div class="chapter-bottom-row">' +
@@ -5537,6 +7169,9 @@
         return {
           id: rawQ.id,
           chapter: Number(rawQ.chapter),
+          isFocus: Boolean(rawQ.isFocus),
+          focusGroup: rawQ.focusGroup || "",
+          sourceRef: rawQ.sourceRef || "",
           topic: rawQ.topic || "Kiến thức trọng tâm",
           type: rawQ.type || "Lý thuyết",
           question: rawQ.question,
@@ -5561,6 +7196,9 @@
       return {
         id: rawQ.id,
         chapter: Number(rawQ.chapter),
+        isFocus: Boolean(rawQ.isFocus),
+        focusGroup: rawQ.focusGroup || "",
+        sourceRef: rawQ.sourceRef || "",
         topic: rawQ.topic || "Kiến thức trọng tâm",
         type: rawQ.type || "Lý thuyết",
         question: rawQ.question,
@@ -5619,12 +7257,33 @@
 
       const timerOn = document.getElementById("chk-enable-timer").checked;
       const mins = Math.max(1, Number(document.getElementById("input-timer-minutes").value) || 30);
+      const scopeFilter = document.getElementById("select-q-scope") ? document.getElementById("select-q-scope").value : "all";
+      const scopeSuffix = scopeFilter === "focus" ? " • Trọng tâm" : "";
 
       launchSession({
         questionsList: chosen,
         mode: mode,
         timerSeconds: timerOn ? mins * 60 : 0,
-        labelTitle: mode === "practice" ? "Chế độ Luyện tập" : "Chế độ Thi thử"
+        labelTitle: (mode === "practice" ? "Chế độ Luyện tập" : "Chế độ Thi thử") + scopeSuffix
+      });
+    }
+
+    function startFocusSession(mode) {
+      const focusPool = getFocusQuestions();
+      if (focusPool.length === 0) {
+        showToast("Chưa có câu hỏi Trọng tâm nào.");
+        return;
+      }
+      const shouldShuffleQ = document.getElementById("chk-shuffle-questions").checked;
+      const shouldShuffleOpt = document.getElementById("chk-shuffle-options").checked;
+      const ordered = shouldShuffleQ ? shuffleArray(focusPool) : focusPool;
+      const prepared = ordered.map(q => prepareQuestionForSession(q, shouldShuffleOpt));
+      const isExam = mode === "exam";
+      launchSession({
+        questionsList: prepared,
+        mode: mode,
+        timerSeconds: isExam ? 45 * 60 : 0,
+        labelTitle: isExam ? "Thi thử Trọng tâm (" + prepared.length + " câu)" : "Luyện tập Trọng tâm (" + prepared.length + " câu)"
       });
     }
 
@@ -5758,6 +7417,11 @@
       typeTag.textContent = q.type || "Lý thuyết";
       typeTag.className = "tag " + (q.type === "Tình huống" ? "tag-case" : "tag-theory");
 
+      const focusTag = document.getElementById("q-focus-tag");
+      if (focusTag) {
+        focusTag.classList.toggle("hidden", !q.isFocus);
+      }
+
       // Star button
       const isStarred = appState.starredSet.has(q.id);
       const starBtn = document.getElementById("btn-star-question");
@@ -5765,7 +7429,8 @@
       document.getElementById("star-icon").textContent = isStarred ? "★" : "☆";
       document.getElementById("star-label").textContent = isStarred ? "Đã đánh dấu" : "Đánh dấu sao";
 
-      document.getElementById("q-topic-text").textContent = "Chủ đề: " + (q.topic || chMeta.shortTitle);
+      const topicPrefix = q.isFocus && q.focusGroup ? "[" + q.focusGroup + (q.sourceRef ? " • " + q.sourceRef : "") + "] " : "";
+      document.getElementById("q-topic-text").textContent = topicPrefix + "Chủ đề: " + (q.topic || chMeta.shortTitle);
       document.getElementById("q-stem-text").textContent = q.question;
 
       // Render 4 options
@@ -6421,6 +8086,26 @@
       });
 
       // Header & Banner quick review buttons
+      document.getElementById("btn-header-focus").addEventListener("click", () => {
+        startFocusSession("exam");
+      });
+      document.getElementById("btn-focus-exam").addEventListener("click", () => {
+        startFocusSession("exam");
+      });
+      document.getElementById("btn-focus-practice").addEventListener("click", () => {
+        startFocusSession("practice");
+      });
+      document.getElementById("btn-focus-filter-only").addEventListener("click", () => {
+        appState.selectedChapters = new Set(CHAPTERS.map(c => c.id));
+        document.getElementById("select-q-scope").value = "focus";
+        document.querySelectorAll("#count-presets .preset-pill").forEach(p => {
+          p.classList.toggle("active", p.dataset.count === "all");
+        });
+        renderSetupScreen();
+        syncCountInputWithPool(true);
+        document.getElementById("select-q-scope").scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast("Đã lọc cấu hình chỉ còn 67 câu Trọng tâm. Bạn có thể chọn số câu hoặc bấm giờ tùy ý!");
+      });
       document.getElementById("btn-header-wrong").addEventListener("click", () => {
         startSpecialReviewSession(appState.wrongSet, "Ôn tập kho câu làm sai");
       });
@@ -6476,6 +8161,10 @@
       document.getElementById("input-q-count").addEventListener("input", () => {
         document.querySelectorAll("#count-presets .preset-pill").forEach(p => p.classList.remove("active"));
         updateSetupSummaryLine();
+      });
+
+      document.getElementById("select-q-scope").addEventListener("change", () => {
+        syncCountInputWithPool(false);
       });
 
       document.getElementById("select-q-type").addEventListener("change", () => {
